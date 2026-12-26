@@ -1,65 +1,56 @@
-MÁQUINA DE ESCRIBIR IRIS · VERSIÓN v73 (v73-2026-12-26-the80s)
+MÁQUINA DE ESCRIBIR IRIS · VERSIÓN v74 (v74-2026-12-26-the80s)
 Señal de la nueva: la cabecera dice «Máquina de escribir
-de los 80 · v73 · 26-12-2026». Claves intactas; la cola
+de los 80 · v74 · 26-12-2026». Claves intactas; la cola
 se retoma igual. Sube a la raíz del repo el index, el
 manifest.json, el sw.js y los iconos, como siempre. ESTA
-v73 LO TRAE TODO (v54–v72 dentro): sube solo esta.
+v74 LO TRAE TODO (v54–v73 dentro): sube solo esta.
 
-EL PAQUETE DE LA TARDE, SIETE COSAS:
+Empieza la hoja de ruta que aprobaste: TODAS las mejoras
+de WriteO y de Sudowrite, en orden, versión a versión.
+Esta v74 trae el paquete de WriteO entero:
 
-1 · ORDEN «SOLO REVISIÓN». En «Orden de trabajo» hay una
-opción nueva: «🔍 Solo le queda la revisión primero» —
-los libros ya escritos enteros, solo por revisar y
-arreglar, van delante de la cola. Y la de «al que le
-falta menos» desaparece: tenías razón, era prácticamente
-igual que «el más adelantado»; queda fundida en él y las
-colas guardadas con ese orden se leen como «adelantado».
+1 · HISTORIAL DE VERSIONES POR CAPÍTULO (el seguro).
+Antes de que el motor pise un capítulo —escribirlo,
+seguirlo por tandas, revisarlo, arreglarlo, corregirlo—
+y antes de guardar a mano, el texto anterior se guarda:
+las últimas 5 versiones de cada capítulo, con fecha y
+motivo. En el editor, botón «🕘 Versiones de este
+capítulo»: vuelves a la que quieras; lo de ahora se
+guarda antes, así que el paso atrás también se deshace.
+Al volver, el capítulo queda por medir y corregir.
 
-2 · LISTADO DE TAREAS. En la pantalla de la cola, un
-panel nuevo: «📋 Tareas de la cola». Arriba, el motor en
-vivo (modelo, estado y si está generando). Debajo, por
-libro y en orden: qué le queda —reconstruir contexto,
-crear fases, escribir capítulos (con sus números),
-revisar capítulos, corrector— y la tarea que se está
-haciendo ahora, señalada con «▶ AHORA» y el marco dorado.
-Se refresca solo cada pocos segundos.
+2 · PALABRAS DE LA CASA (el diccionario). En la ficha
+del libro, panel nuevo «🧰 Herramientas del libro»: la
+lista de nombres propios y palabras inventadas, una por
+línea. Viaja dentro de la ficha que reciben el
+Corrector, su detección y el Lector 0: ya no las marcan
+como errores ni las «corrigen».
 
-3 · EL PROMPT DE CARÁTULA, EXACTO. Antes de preparar el
-prompt, el motor analiza el libro —género, subgénero,
-temática y tono, y su biblia, su escaleta, sus
-personajes, su sinopsis y su arranque— y fija los datos
-exactos de la imagen: protagonista, su SEXO, edad y
-aspecto, segunda figura y su sexo, la temática que se
-tiene que notar, la escena, el ambiente, el objeto clave
-y lo PROHIBIDO. El prompt los lleva como órdenes («si el
-protagonista es un hombre, sale UN HOMBRE»). Es lo que
-falló en tus libros LGTB. El análisis se guarda con el
-libro; en la ficha hay un botón «🔍 Analizar el libro»
-para rehacerlo cuando quieras. Vale en la ficha, en las
-tarjetas de terminados y en las fichas exportadas.
+3 · APARICIONES DE PERSONAJES. Botón en Herramientas:
+cuenta en el acto, sin motor, las menciones de cada
+personaje capítulo a capítulo —total, en cuántos
+capítulos sale, última aparición— y avisa de quién
+desaparece 5 o más capítulos hasta el final. Lee los
+nombres de las fichas cuando van encabezadas por el
+nombre seguido de dos puntos o de raya.
 
-4 · LA CARÁTULA DE LOS DE LA CASA SE CARGA SOLA. Las
-tarjetas de los tres libros de Loli intentan cargar su
-carátula solas desde el EPUB de «libros-extraidos» y la
-guardan en una caché del navegador, para no repetir el
-viaje. Si esa carpeta no está junto al index en el repo,
-no puede: en ese caso la tarjeta lleva el botón «⬆ Subir
-la carátula» y lo subido queda guardado en la caché.
+4 · ESTADÍSTICAS POR DÍA. Las palabras que genera el
+motor se anotan por día, y el «¿Cómo va?» enseña ahora:
+hoy, ayer, últimos 7 días y la racha de días seguidos
+generando. La cuenta empieza con esta versión.
 
-5 · PAPEL VIEJO DONDE SE GENERA EL TEXTO. La vista en
-vivo del texto que va llegando pasa a hoja sepia, como
-la cabecera y como la hoja del capítulo: fondo crema,
-tinta oscura, letra de libro.
+5 · MAPA DE RELACIONES LIGERO. Botón en Herramientas:
+el motor saca de la biblia, los personajes y la escaleta
+los vínculos —quién con quién, qué relación, qué
+secreto, cómo cambia— y quedan guardados con el libro.
+La revisión los recibe en la ficha y los usa como mapa
+de continuidad para cazar contradicciones.
 
-6 · COPIAS DE SEGURIDAD, CADA HORA COMO MUCHO TARDE. Al
-guardar ya caía una copia de cuando en cuando (la de las
-16:59 la viste en tu registro); ahora un reloj fuerza la
-de la hora si pasa casi una hora sin que caiga ninguna.
-
-7 · DOS ARREGLOS DE TU CAPTURA DE LAS 17:01. Fuera el
-botón «¿Cómo va?» duplicado de abajo a la derecha, el de
-la barra inferior (quedan el del inicio y el del
-registro). Y arreglado el error que la red global cazó a
-las 16:59:08 —«trabajoEnMarcha is not defined»— en el
-arranque automático; era un nombre mal puesto y ya está
-corregido.
+LO QUE SIGUE (Sudowrite, en las próximas versiones, en
+este orden): las herramientas de fragmento (expandir,
+encoger, describir y reescribir lo marcado) y el
+escribir con opciones; el chat con el manuscrito;
+simular lectores y hablar con tus personajes; el
+feedback corto de 5 mejoras; el brainstorm que aprende
+de tus pulgares; el panel de inspiración en texto; y los
+prompts de retrato de personaje.
