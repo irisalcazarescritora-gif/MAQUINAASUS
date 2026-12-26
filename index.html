@@ -9,10 +9,10 @@
     <link rel="icon" type="image/png" sizes="192x192" href="icono-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="icono-180.png" />
     <meta name="theme-color" content="#0d1b2e" />
-    <meta name="maquina-version" content="v43-2026-12-26-the80s" />
+    <meta name="maquina-version" content="v73-2026-12-26-the80s" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Máquina de escribir The 80s</title>
+    <title>Máquina de escribir de los 80</title>
     <style>
       :root{
         --fondo:#0a1628;
@@ -89,12 +89,25 @@
       .btn-dorado{ background:linear-gradient(180deg,#5aa9e6,#3d86cc); color:#0a1d33; border-color:#2a6fb0; font-weight:700; }
       .btn-granate{ background:linear-gradient(180deg,var(--granate-vivo),var(--granate)); border-color:#0f3060; font-weight:700; color:#fff; }
       .btn-fantasma{ background:transparent; }
-      .btn-pequeno{ min-height:44px; font-size:15px; padding:8px 12px; width:auto; }
+      /* Botones de acción bien visibles (v63): letra grande
+         y centrada y el hilo luminoso dorado, para verlos
+         sobre el azul sin tener que buscarlos. */
+      .btn-pequeno{
+        min-height:52px;
+        font-size:18px;
+        font-weight:700;
+        padding:12px 18px;
+        width:auto;
+        text-align:center;
+        border:2px solid #ffd76a;
+        box-shadow:0 0 12px rgba(255,215,106,.55), inset 0 0 6px rgba(255,215,106,.25);
+        border-radius:12px;
+      }
       .fila{ display:flex; gap:10px; flex-wrap:wrap; }
       .fila > *{ flex:1 1 140px; }
       .fila .estrecho{ flex:0 1 auto; }
       .hueco{ height:14px; }
-      .vivo-preview{ white-space:pre-wrap; font-size:15px; line-height:1.5; max-height:200px; overflow:auto; border:1px solid var(--borde); border-radius:8px; padding:8px 10px; margin:6px 0; background:var(--fondo2); }
+      .vivo-preview{ white-space:pre-wrap; font-family:Georgia,"Noto Serif",serif; font-size:16.5px; line-height:1.65; max-height:260px; overflow:auto; border:1px solid #d9c9a3; border-radius:8px; padding:14px 18px; margin:6px 0; background:#f8f2df; color:#2b2118; box-shadow:inset 0 2px 10px rgba(90,70,30,.25), 0 2px 8px rgba(0,0,0,.25); }
       .grupo-hibernar{ display:flex; flex-direction:column; gap:10px; margin:14px 0; background:var(--panel2); border:2px solid var(--borde); border-radius:var(--radio); padding:16px; }
       .cajon-hibernar{ display:flex; flex-direction:column; gap:10px; margin:14px 0; background:var(--fondo2); border:1px solid var(--borde); border-radius:var(--radio); padding:14px 16px; }
       .cajon-hibernar > button{ width:100%; }
@@ -120,7 +133,21 @@
         padding:16px;
         margin:12px 0;
       }
-      .tarjeta .titulo-libro{ font-family:Georgia,serif; font-size:21px; color:var(--texto); margin:0 0 4px; }
+      .tarjeta .titulo-libro{ font-family:Georgia,serif; font-size:27px; font-weight:700; line-height:1.25; letter-spacing:.2px; color:var(--texto); margin:0 0 6px; }
+      /* Titular de la pantalla de terminados (v65):
+         centrado, grande, en azul y con el halo luminoso
+         alrededor, para verlo de un vistazo. */
+      #scr-terminados h3{
+        text-align:center;
+        font-size:28px;
+        color:#8fd0ff;
+        text-shadow:0 0 16px rgba(126,195,255,.85), 0 0 34px rgba(126,195,255,.45);
+        border:2px solid rgba(126,195,255,.75);
+        box-shadow:0 0 18px rgba(126,195,255,.45), inset 0 0 12px rgba(126,195,255,.18);
+        border-radius:14px;
+        padding:14px 10px;
+        margin:22px 0 14px;
+      }
       .etiqueta{
         display:inline-block; font-size:13px; color:var(--dorado-claro);
         border:1px solid var(--borde); border-radius:999px; padding:2px 10px; margin:2px 4px 2px 0;
@@ -154,6 +181,10 @@
       .carcasa-papel h1{ color:#1d2733; font-family:"Courier New",Courier,monospace; }
       .carcasa-papel h1::after{ content:""; display:block; width:min(560px,72%); margin-top:12px; border-bottom:3px double rgba(29,39,51,.65); }
       .carcasa-papel .suave{ color:#414c5c; }
+      .fila-motor{ display:flex; gap:12px; align-items:stretch; }
+      .fila-motor .estado-motor{ flex:1 1 auto; min-width:260px; }
+      .fila-motor #btn-ir-motor{ flex:0 0 300px; width:auto; min-width:0; }
+      @media (max-width:720px){ .fila-motor{ flex-direction:column; } .fila-motor #btn-ir-motor{ flex:none; width:100%; } .fila-motor .estado-motor{ min-width:0; } }
       .carcasa-papel .estado-motor{ background:rgba(255,253,244,.55); border:2px solid rgba(29,39,51,.55); color:#1d2733; box-shadow:3px 4px 0 rgba(29,39,51,.16); }
       .carcasa-rodillo{ position:relative; z-index:3; height:58px; margin:-16px 0 0; }
       .carcasa-barra{ position:absolute; top:0; bottom:0; left:40px; right:40px; border-radius:32px;
@@ -210,6 +241,29 @@
       }
       textarea{ min-height:180px; line-height:1.55; resize:vertical; }
       textarea.grande{ min-height:46vh; }
+      /* La hoja de papel del capítulo (v60): el texto se lee
+         y se escribe sobre una hoja crema centrada, como la
+         del boceto de la carcasa, no a todo ancho sobre el
+         fondo azul. */
+      #cap-texto{
+        display:block;
+        width:min(860px, 100%);
+        margin:10px auto 4px;
+        min-height:62vh;
+        background:#f8f2df;
+        color:#2b2118;
+        border:1px solid #d9c9a3;
+        border-radius:4px;
+        box-shadow:0 14px 34px rgba(0,0,0,.5), 0 2px 0 rgba(0,0,0,.35);
+        padding:44px 52px;
+        font-family:Georgia, "Noto Serif", "Times New Roman", serif;
+        font-size:19px;
+        line-height:1.75;
+        text-align:justify;
+        caret-color:#7a2d20;
+      }
+      #cap-texto::selection{ background:#e8cf8f; }
+      @media (max-width: 700px){ #cap-texto{ padding:26px 20px; font-size:17px; } }
       input[type="file"]{ font-size:15px; color:var(--texto-suave); }
       .ayuda{ font-size:14px; color:var(--texto-suave); margin:4px 0 0; }
 
@@ -358,6 +412,14 @@
       ol.pasos li{ margin:8px 0; }
       .volver{ margin-bottom:6px; }
       img.portada-mini{ max-width:130px; border-radius:8px; border:1px solid var(--borde); display:block; margin:8px 0; }
+      /* Cabecera de tarjeta (v70): la carátula a la
+         izquierda y el título a su derecha, centrado
+         contra ella. No debajo. */
+      .cabecera-libro{ display:flex; gap:18px; align-items:center; margin:8px 0; }
+      .cabecera-libro .portada-mini{ margin:0; }
+      .cabecera-datos{ flex:1 1 auto; min-width:0; text-align:center; }
+      .tarea-fila{ border:1px solid var(--borde); border-radius:10px; padding:10px 12px; margin:8px 0; }
+      .tarea-ahora{ border:2px solid var(--dorado); box-shadow:0 0 0 3px rgba(255,215,106,.35); background:rgba(255,215,106,.07); }
 
       /* Registro en vivo (estilo registros de Bionic) */
       .registro-panel{
@@ -515,10 +577,10 @@
       <!-- ============ PANTALLA: INICIO / MIS LIBROS ============ -->
       <section id="scr-inicio">
         <div class="carcasa-papel">
-        <h1>Máquina de escribir The 80s</h1>
-        <p class="suave pequeno" id="version-visible">Máquina de escribir The 80s · Versión v43-2026-12-26-the80s · solo código · una sola versión para los dos ordenadores · con prompts por género · con la Voz de Iris y David · consejos del profesor aplicados en cada encargo (no se leen: se usan como prompt) · los terminados salen a tu carpeta · canon compacto = menos tokens</p>
+        <h1>Máquina de escribir de los 80 <span id="version-cabecera"></span></h1>
         
 
+        <div class="fila-motor">
         <div class="estado-motor">
           <div class="punto" id="punto-motor"></div>
           <div>
@@ -526,10 +588,11 @@
             <div id="estado-modelo-texto" class="modelo-estado" style="font-weight:700">Modelo: sin comprobar</div>
           </div>
         </div>
+        <button class="btn-dorado" id="btn-ir-motor" style="min-height:56px">Motor LM Studio</button>
+        </div>
         </div>
         <div class="carcasa-rodillo" aria-hidden="true"><span class="carcasa-palanca"></span><span class="carcasa-barra"></span><span class="carcasa-perilla izq"></span><span class="carcasa-perilla der"></span></div>
         <div class="carcasa-cuerpo"><span class="carcasa-placa">IRIS · THE 80s</span></div>
-        <button class="btn-dorado" id="btn-ir-motor" style="min-height:56px">Motor LM Studio</button>
         
         <div class="regla-carro" aria-hidden="true"></div>
         <p id="guardado-info" style="font-size:16px;font-weight:600;margin:10px 0">Cargando tu biblioteca…</p>
@@ -554,14 +617,16 @@
         
 
         <div class="hueco"></div>
-        <button class="btn-dorado tecla" id="btn-ir-crear" style="min-height:64px;font-size:19px">➕ Crear: libro, saga o continuación</button>
-        <button class="btn-dorado tecla" id="btn-ir-guia" style="min-height:64px;font-size:19px">🧭 Crear libro paso a paso (sin dejarse ningún campo)</button>
+        <button class="btn-dorado tecla" id="btn-ir-crear" style="min-height:64px;font-size:19px">➕ Crear paso a paso: libro, saga o continuación</button>
         
 
         <div class="cab-seccion">
           <h3 id="titulo-en-curso">Mis libros en curso (0)</h3>
           <button type="button" class="btn-pequeno btn-plegar" id="btn-plegar-curso" aria-expanded="true">▾ Minimizar</button>
           <button type="button" class="btn-pequeno" id="btn-huecos">🧹 Buscar libros huecos</button>
+          <button type="button" class="btn-pequeno" id="btn-duplicados">🧹 Buscar libros duplicados</button>
+          <button type="button" class="btn-pequeno" id="btn-auditar">🔍 Revisar toda la biblioteca</button>
+          <button type="button" class="btn-pequeno" id="btn-titulos">🏷 Poner título a los libros sin título</button>
         </div>
         <div id="bloque-en-curso">
           <div id="lista-libros"></div>
@@ -775,6 +840,8 @@
         <p>Escribe o pega aquí texto largo, o elige un archivo (EPUB, TXT o MD). Tu texto se guarda <b>entero, tal cual, sin resumir, recortar ni corregir</b>, y se repite entero en cada petición (tu IA local no recuerda nada entre llamadas).</p>
         <textarea id="nueva-idea" placeholder="Escribe o pega aquí tu idea, tu manuscrito o la historia anterior…"></textarea>
         <p class="ayuda" id="contador-idea"></p>
+        <button id="btn-ideas-libro" type="button">💡 Dame ideas para elegir (con el género, el subgénero, la temática y el tono marcados)</button>
+        <div id="mensaje-ideas-libro"></div>
         <input type="file" id="archivo-idea" accept=".epub,.txt,.md,application/epub+zip,text/plain" class="oculto" />
         <button id="btn-archivo-idea">Elegir un archivo de manuscrito</button>
         <div id="mensaje-archivo-idea"></div>
@@ -818,6 +885,7 @@
           
           <textarea id="saga-motor" placeholder="Ej.: un asesinato, una herencia, amor y desamor en Navidad…"></textarea>
           <div id="mensaje-saga-motor"></div>
+          <button id="btn-ideas-saga" type="button">💡 Dame ideas para elegir (con el género, el subgénero, la temática y el tono marcados)</button>
         </div>
 
         <label class="campo" for="saga-nombre">Nombre de la saga (opcional)</label>
@@ -976,11 +1044,17 @@
             
                   </div>
         <div class="panel">
+          <h3 style="margin-top:0">📋 Tareas de la cola: qué hay que hacer y qué se está haciendo</h3>
+          <p id="cola-tareas-motor" style="font-weight:700;font-size:16px">Motor en vivo: sin comprobar</p>
+          <div id="cola-tareas"></div>
+          <p class="ayuda">La tarea señalada con ▶ AHORA es la que el motor está haciendo en este momento. La lista se refresca sola mientras la cola trabaja.</p>
+        </div>
+        <div class="panel">
           <h3 style="margin-top:0">Orden de trabajo</h3>
           <p>Elige cómo se ponen a trabajar los libros de la cola. Al tocar una opción, la lista de abajo se reordena al momento, numerada, para que veas cómo queda antes de darle a «Empezar». El orden elegido se guarda con la cola: se respeta al pausar, al recargar la página y en el ❄ Hibernar, y la cola trabaja en ese orden también al reanudar.</p>
           <div class="checks" id="radio-orden-cola">
             <label><input type="radio" name="orden-cola" value="adelantado" /> 🚀 El más adelantado primero: el que tiene más capítulos escritos va delante</label>
-            <label><input type="radio" name="orden-cola" value="falta-menos" /> 🏁 Al que le falta menos primero: el que tiene menos capítulos pendientes va delante</label>
+            <label><input type="radio" name="orden-cola" value="solo-revision" /> 🔍 Solo le queda la revisión primero: los libros ya escritos enteros, solo por revisar y arreglar, van delante</label>
             <label><input type="radio" name="orden-cola" value="falta-mas" /> 🐘 Al que le falta más primero: el que tiene más capítulos pendientes va delante</label>
             <label><input type="radio" name="orden-cola" value="alfabetico" /> 🔤 Alfabético: de la A a la Z por el título</label>
             <label><input type="radio" name="orden-cola" value="manual" /> ✋ A mi manera: yo subo y bajo cada libro con las flechas ↑ ↓ de la lista</label>
@@ -1069,6 +1143,7 @@
           <div class="hueco"></div>
           <div class="fila">
             <button class="btn-pequeno" id="btn-preparar-caratula">Preparar prompt</button>
+            <button class="btn-pequeno" id="btn-analizar-caratula">🔍 Analizar el libro</button>
             <button class="btn-pequeno" id="btn-copiar-caratula">Copiar prompt</button>
             <button class="btn-pequeno" id="btn-guardar-caratula">Guardar prompt</button>
           </div>
@@ -1294,6 +1369,7 @@
         <div id="lista-terminados"></div>
         <h3>Tus libros dados por terminados en esta copia</h3>
         <div id="lista-terminados-propios"></div>
+        <input type="file" id="archivo-portada-term" accept="image/*" class="oculto" />
         <p class="suave pequeno" id="sin-terminados-propios">Ninguno todavía: en la ficha de un libro, en «8 · Versión final», márcalo «Listo para KDP» o «Publicado» y saldrá a tu carpeta «Libros terminados»; aquí quedará su ficha.</p>
       </section>
 
@@ -1372,7 +1448,7 @@
         <div class="eta" id="bp-eta" style="font-size:15px;color:var(--dorado-claro);min-width:110px"></div>
         <div class="wake-estado" id="bp-despierto" style="font-size:13px;color:var(--dorado-claro);min-width:120px">Modo despierto: desactivado</div>
         <div class="guardian-estado" style="font-size:13px;color:var(--dorado-claro);min-width:120px">Guardián anti-pausa: apagado</div>
-        <button class="btn-pequeno estrecho" id="bp-como-va">📋 ¿Cómo va?</button>
+        
         <button class="btn-pequeno estrecho" id="bp-parar">Parar</button>
       </div>
     </div>
@@ -1491,10 +1567,11 @@ function uiDe(datos){
    librosIds tal cual y se cambia con las flechas ↑ ↓ de la lista.
    Como el orden vive en librosIds, viaja en el guardado y en el
    ❄ Hibernar y la cola (y su reanudación) lo respeta sin más. */
-var ORDENES_COLA = ["adelantado", "falta-menos", "falta-mas", "alfabetico", "manual"];
+var ORDENES_COLA = ["adelantado", "solo-revision", "falta-menos", "falta-mas", "alfabetico", "manual"];
 var NOMBRES_ORDEN_COLA = {
   "adelantado": "el más adelantado primero",
-  "falta-menos": "al que le falta menos primero",
+  "falta-menos": "el más adelantado primero",
+  "solo-revision": "solo le queda la revisión primero",
   "falta-mas": "al que le falta más primero",
   "alfabetico": "alfabético",
   "manual": "a mi manera (manual)"
@@ -1521,12 +1598,17 @@ function ordenarIdsCola(cola){
   if (!orden || orden === "manual" || ORDENES_COLA.indexOf(orden) < 0) return;
   var datos = cola.librosIds.map(function(id, i){
     var l = estado.libros.find(function(x){ return x.id === id; });
-    return { id: id, i: i, av: avanceLibroCola(l), titulo: l ? (l.titulo || "Sin título") : "" };
+    var hechoOC = l ? libroColaHecho(l) : true;
+    var porCerrarOC = 0;
+    if (l) l.capitulos.forEach(function(c){ if (!(palabras(c.texto) > 0 && typeof c.nota === "number" && correctorLimpio(c))) porCerrarOC++; });
+    var soloRevOC = !!l && l.capitulos.length > 0 && !hechoOC && l.capitulos.every(function(c){ return palabras(c.texto) > 0; });
+    return { id: id, i: i, av: avanceLibroCola(l), titulo: l ? (l.titulo || "Sin título") : "", soloRev: soloRevOC, porCerrar: porCerrarOC };
   });
   datos.sort(function(a, b){
     var d = 0;
+    if (orden === "falta-menos") orden = "adelantado"; /* v73: «falta menos» era prácticamente igual que «adelantado»; queda fundida en él */
     if (orden === "adelantado") d = (b.av.pctTexto - a.av.pctTexto) || (a.av.pendientes - b.av.pendientes);
-    else if (orden === "falta-menos") d = (a.av.pendientes - b.av.pendientes) || (b.av.pctTexto - a.av.pctTexto);
+    else if (orden === "solo-revision") d = ((b.soloRev ? 1 : 0) - (a.soloRev ? 1 : 0)) || (a.porCerrar - b.porCerrar) || (b.av.pctTexto - a.av.pctTexto);
     else if (orden === "falta-mas") d = (b.av.pendientes - a.av.pendientes) || (a.av.pctTexto - b.av.pctTexto);
     else if (orden === "alfabetico") d = a.titulo.localeCompare(b.titulo, "es");
     return d || (a.i - b.i);
@@ -1786,7 +1868,7 @@ async function adoptarArchivo(h, esReconectar){
   if (datosArchivo){
     var isoA = datosArchivo.guardadoISO || "";
     var isoM = estado.guardadoISO || "";
-    if (!estado.libros.length || isoA >= isoM) cargarDelArchivo = true;
+    if (!estado.libros.length || isoA >= isoM || datosArchivo.libros.length > estado.libros.length) cargarDelArchivo = true;
     else if (!esReconectar){
       cargarDelArchivo = await new Promise(function(res){
         mostrarModal("Ese archivo es más antiguo",
@@ -1802,6 +1884,7 @@ async function adoptarArchivo(h, esReconectar){
     estado = datosArchivo;
     memoriaTemporal = estado;
     refrescarTrasCarga();
+    registroAnadir("Archivo «" + (h.name || "de trabajo") + "» cargado: " + estado.libros.length + " libro(s) en pantalla.");
   }
   guardarEstado();
   dibujarArchivo();
@@ -2386,6 +2469,8 @@ function promptCaratulaTerminado(rec){
   L.push("- Ningún otro texto: sin subtítulos, sin frases promocionales, sin logos, sin marcas de agua y sin letras sueltas.");
   if (d.idea){ L.push(""); L.push("LA HISTORIA (para acertar con la escena; no la cuentes entera ni enseñes el final):"); L.push(extracto(d.idea, 600)); }
   if (d.personajes){ L.push(""); L.push("PERSONAJES QUE PODRÍAN SALIR (fieles a esta descripción):"); L.push(extracto(d.personajes, 500)); }
+  var pCT = pubDeRec(rec);
+  if (pCT.caratulaExacta){ L.push(""); L.push("DATOS EXACTOS DE ESTE LIBRO, ANALIZADOS DE SU GÉNERO, SU SUBGÉNERO, SU TEMÁTICA, SU BIBLIA, SU ESCALETA Y SUS PERSONAJES (son órdenes para la imagen, no sugerencias):"); L.push(pCT.caratulaExacta); L.push("Si el protagonista es un hombre, en la imagen sale UN HOMBRE; si es una mujer, UNA MUJER. Respeta el sexo, la edad, el aspecto y la temática indicados, y obedece al pie de la letra la línea de PROHIBIDO."); }
   L.push("");
   L.push("ESENCIA DE LA VOZ DE LA CASA, QUE SE NOTE EN EL AIRE DE LA IMAGEN: ironía fina con una ceja levantada; lo fantástico sentado dentro de lo cotidiano, entre la compra y el café, como si nada; ternura por lo raro y por quien no encaja; humor con filo cuando el género lo pide; nada de grandilocuencia ni de postureo.");
   L.push("");
@@ -2633,7 +2718,19 @@ function tarjetaFichaExportada(rec){
   var bComponer = document.createElement("button");
   bComponer.className = "btn-pequeno";
   bComponer.textContent = "Componer el prompt";
-  bComponer.addEventListener("click", function(){ taPrompt.value = promptCaratulaTerminado(rec); });
+  bComponer.addEventListener("click", async function(){
+    var pComp = pubDeRec(rec);
+    if (!pComp.caratulaExacta){
+      var antesComp = bComponer.textContent;
+      bComponer.disabled = true; bComponer.textContent = "Analizando el libro…";
+      try {
+        var xComp = await analizarCaratulaDeLibro({ titulo: rec.titulo || "Sin título", clasificacion: "Género: " + (d.generos || []).join(", ") + " · Subgénero: " + (d.subgeneros || []).join(", ") + " · Temática: " + (d.tematicas || []).join(", ") + " · Tono: " + (d.tonoSexual || ""), sinopsis: d.sinopsisPrevia || "", biblia: d.canon || "", escaleta: "", personajes: d.personajes || "", arranque: "", escena: d.idea || "" });
+        if (xComp){ pComp.caratulaExacta = xComp; guardarEstado(); }
+      } catch (eComp) { registroAnadir("Análisis para la carátula: no ha salido (" + (eComp && eComp.message ? eComp.message : eComp) + ")."); }
+      bComponer.disabled = false; bComponer.textContent = antesComp;
+    }
+    taPrompt.value = promptCaratulaTerminado(rec);
+  });
   var bCopiarPrompt = document.createElement("button");
   bCopiarPrompt.className = "btn-pequeno";
   bCopiarPrompt.textContent = "📋 Copiar prompt";
@@ -2861,6 +2958,8 @@ function cargarEstadoInicial(fin){
           var datosArchivo = await leerArchivoTrabajo();
           if (datosArchivo){ estado = datosArchivo; memoriaTemporal = estado; fin(); return; }
         } catch (e) { /* el archivo no se ha podido leer: se sigue con la copia de emergencia */ }
+      } else {
+        window.__arranqueDesdeCache = true;
       }
     }
     /* 2) Copia de emergencia en IndexedDB. */
@@ -2898,7 +2997,83 @@ function cargarEstadoInicial(fin){
 }
 /* Rellena los campos nuevos en libros guardados por versiones
    anteriores de la copia, sin tocar su contenido. */
+/* Texto seguro de fase (v54): en los libros importados de
+   la otra Novela IA, la biblia (y a veces los personajes)
+   vienen como un OBJETO de datos (bible{sinopsis, mundo,
+   ...}), no como texto. Cualquier .trim() sobre eso lanzaba
+   «(libro.biblia || "").trim is not a function» y mataba la
+   cola en silencio: era el cuelgue que el vigía cazaba sin
+   ver la causa. Aquí el objeto se convierte en texto legible
+   con todas sus partes, sin perder nada. */
+function faseComoTexto(v){
+  if (typeof v === "string") return v;
+  if (v === null || v === undefined) return "";
+  if (typeof v !== "object") return String(v);
+  if (Array.isArray(v)) return v.map(function(x){ return typeof x === "string" ? x : JSON.stringify(x); }).join("\n");
+  var partes = [];
+  function mete(etiqueta, valor){
+    if (valor === null || valor === undefined || valor === "") return;
+    partes.push(etiqueta + (typeof valor === "string" ? valor : JSON.stringify(valor, null, 1)));
+  }
+  mete("SINOPSIS: ", v.sinopsis);
+  if (v.braindump) partes.push(typeof v.braindump === "string" ? v.braindump : JSON.stringify(v.braindump, null, 1));
+  mete("MUNDO: ", v.mundo);
+  mete("PERSONAJES: ", v.personajes);
+  var gen = [v.genero, v.subgenero].filter(Boolean).join(" · ");
+  if (gen) partes.push("GÉNERO: " + gen);
+  mete("POV: ", v.pov);
+  mete("FORMATO: ", v.formato);
+  var texto = partes.join("\n\n");
+  return texto || JSON.stringify(v, null, 1);
+}
+function repararFasesLibro(libro){
+  var campos = ["biblia", "personajes", "escaleta", "dialogo", "estilo", "idea", "sinopsis"];
+  var tocado = false;
+  /* v67: la sinopsis que hay, cargada: si el libro no
+     tiene sinopsis propia pero su biblia la trae (los
+     importados la llevan dentro), sube a su campo. */
+  if (typeof libro.sinopsis === "string" && !libro.sinopsis.trim() && libro.biblia){
+    var sinBiblia = "";
+    if (typeof libro.biblia === "object" && typeof libro.biblia.sinopsis === "string") sinBiblia = libro.biblia.sinopsis;
+    if (!sinBiblia && typeof libro.biblia === "string"){
+      var mmSin = libro.biblia.match(/sinopsis\s*[:\-]\s*([\s\S]{40,1500})/i);
+      if (mmSin) sinBiblia = mmSin[1].split(/\n\s*(personajes|mundo|formato|g[eé]nero|subg[eé]nero|braindump|tono|pov|estructura|escaleta)\s*[:\-]/i)[0];
+    }
+    if (sinBiblia && sinBiblia.trim()){ libro.sinopsis = sinBiblia.trim(); tocado = true; }
+  }
+  campos.forEach(function(c){
+    if (libro[c] !== null && libro[c] !== undefined && typeof libro[c] !== "string"){
+      libro[c] = faseComoTexto(libro[c]);
+      tocado = true;
+    }
+  });
+  /* v57: el título siempre texto, los capítulos siempre una
+     lista con textos de verdad y las clasificaciones siempre
+     listas — un solo campo raro no puede tumbar el inicio. */
+  if (libro.titulo !== null && libro.titulo !== undefined && typeof libro.titulo !== "string"){ libro.titulo = faseComoTexto(libro.titulo); tocado = true; }
+  /* v65: fuera el «(copia importada)» de los títulos: es
+     una marca de la importación, no parte del título, y se
+     colaba hasta en el prompt de la carátula. Si el prompt
+     guardado lo llevaba, se rehace con el título limpio. */
+  if (typeof libro.titulo === "string" && /\(copia importada\)/i.test(libro.titulo)){
+    libro.titulo = libro.titulo.replace(/\s*\(copia importada\)\s*/gi, " ").replace(/\s{2,}/g, " ").trim();
+    if (typeof libro.coverPrompt === "string" && /\(copia importada\)/i.test(libro.coverPrompt)) libro.coverPrompt = promptDeLibro(libro);
+    tocado = true;
+  }
+  if (!Array.isArray(libro.capitulos)){ libro.capitulos = []; tocado = true; }
+  libro.capitulos = libro.capitulos.map(function(c){
+    if (typeof c === "string"){ tocado = true; return { titulo: "", texto: c, nota: null, olor: null, notaAntes: null, olorAntes: null, palabrasAntes: null, senales: "", senalesAntes: null }; }
+    if (c && typeof c === "object" && c.texto !== null && c.texto !== undefined && typeof c.texto !== "string"){ c.texto = faseComoTexto(c.texto); tocado = true; }
+    return c;
+  });
+  ["generos", "subgeneros", "tematicas", "tonos"].forEach(function(c){
+    if (typeof libro[c] === "string"){ libro[c] = libro[c].split(/[,;]/).map(function(x){ return x.trim(); }).filter(Boolean); tocado = true; }
+    else if (libro[c] !== null && libro[c] !== undefined && !Array.isArray(libro[c])){ libro[c] = []; tocado = true; }
+  });
+  return tocado;
+}
 function normalizarLibro(l){
+  repararFasesLibro(l);
   if (!l) return l;
   if (typeof l.palabrasPorCapitulo !== "number") l.palabrasPorCapitulo = 0;
   if (typeof l.numPersonajes !== "number") l.numPersonajes = 0;
@@ -2984,14 +3159,43 @@ async function lanzarGuardado(){
   var archivoOk = false, falloArchivo = null;
   if (archivoHandle && archivoPermiso === "granted"){
     try { await escribirArchivoTrabajo(texto); archivoOk = true; }
-    catch (e) { falloArchivo = e; }
+    catch (e) {
+      /* Un fallo al escribir suele ser un bloqueo pasajero
+         (el archivo abierto en otra pestaña, el disco
+         ocupado): se reintenta una vez antes de darlo por
+         perdido (v59). */
+      try { await new Promise(function(r){ setTimeout(r, 1500); }); await escribirArchivoTrabajo(texto); archivoOk = true; }
+      catch (e2) { falloArchivo = e2; }
+    }
+  } else if (archivoHandle) {
+    armarPermisoAlToque();
   }
   guardandoAhora = false;
   if (archivoOk || cacheOk) avisoFalloMostrado = false;
   pintarGuardado(archivoOk);
-  if (falloArchivo && cacheOk) avisarFalloArchivo(texto);
+  if (falloArchivo && cacheOk){ registroAnadir("⚠ No se ha podido guardar en tu archivo de trabajo: " + (falloArchivo.name || "Error") + " · " + (falloArchivo.message || falloArchivo)); avisarFalloArchivo(texto); }
   else if (!archivoOk && !cacheOk) avisarSinEspacio(texto);
   if (guardadoPendiente){ guardadoPendiente = false; guardarEstado(); }
+}
+var permisoToqueArmado = false;
+function armarPermisoAlToque(){
+  if (permisoToqueArmado) return;
+  permisoToqueArmado = true;
+  registroAnadir("Tu archivo de trabajo está conectado, pero Chrome aún no tiene permiso para escribir en él: se pedirá con tu primer toque en la app, y entonces todo se guardará en el disco.");
+  var intentar = async function(){
+    document.removeEventListener("pointerdown", intentar);
+    document.removeEventListener("keydown", intentar);
+    permisoToqueArmado = false;
+    if (!archivoHandle) return;
+    var p = await permisoArchivo(true);
+    if (p) archivoPermiso = p;
+    if (archivoPermiso === "granted"){
+      registroAnadir("Permiso concedido: a partir de ahora todo se guarda en tu archivo de trabajo, en el disco.");
+      lanzarGuardado();
+    }
+  };
+  document.addEventListener("pointerdown", intentar);
+  document.addEventListener("keydown", intentar);
 }
 function pintarGuardado(enArchivo){
   var gi = $("guardado-info");
@@ -3001,6 +3205,8 @@ function pintarGuardado(enArchivo){
      no la da Chrome—) y a qué hora se guardó por última vez. */
   if (archivoHandle && archivoPermiso === "granted"){
     gi.textContent = "📁 Archivo de trabajo: " + (archivoHandle.name || "maquina-the80s.json") + " · Guardado " + (estado.ultimoGuardado || "—");
+  } else if (archivoHandle) {
+    gi.textContent = "⚠ Archivo conectado, pero falta el permiso para escribir en él: toca cualquier sitio de la app y todo se guarda en tu disco" + (estado.ultimoGuardado ? " · Último guardado " + estado.ultimoGuardado : "");
   } else {
     gi.textContent = "Sin archivo conectado: estoy guardando solo en el navegador" + (estado.ultimoGuardado ? " · Guardado " + estado.ultimoGuardado : "");
   }
@@ -3225,6 +3431,78 @@ async function comprobarLM(){
   }
   dibujarEstadoMotor();
 }
+/* Conexión automática del motor (v45): la app se conecta sola
+   al abrir, sin que David toque el botón. Comprueba el
+   servidor con la dirección guardada (una llamada a la lista
+   de modelos: 0 tokens), elige el modelo como la comprobación
+   manual, pinta el piloto y manda calentar. Si Bionic/LM
+   Studio aún no está abierto, lo reintenta sola cada 30 s y
+   avisa una sola vez; cuando el motor aparece, se conecta,
+   calienta y, si la reanudación de la cola quedó esperando
+   al motor, la retoma ella sola. */
+var autoMotorEnCurso = false;
+var autoMotorReintento = null;
+var autoMotorAvisado = false;
+async function conexionAutomaticaMotor(motivo){
+  if (autoMotorEnCurso) return false;
+  /* v51: la comprobación ya no espera a que acabe un
+     calentamiento en marcha: pregunta a /v1/models aunque el
+     modelo se esté cargando y pinta el resultado. El
+     calentamiento no se duplica: calentarModelo devuelve la
+     promesa en curso si ya hay una para el mismo modelo. */
+  autoMotorEnCurso = true;
+  try {
+    var base = normalizarDireccion(estado.motor.direccion || "http://localhost:1234");
+    var resp = await fetchConTiempo(base + "/v1/models", { method: "GET" }, 12000);
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    var datos = await resp.json();
+    var ids = (datos.data || []).map(function(m){ return m.id; }).filter(Boolean);
+    var deChat = ordenarModelos(ids.filter(esDeChat));
+    if (!deChat.length) throw new Error("El servidor respondió sin modelos de chat.");
+    var eraDistinto = estado.motor.modelo !== deChat[0] || estado.motor.direccion !== base;
+    estado.motor.direccion = base;
+    estado.motor.modelos = deChat;
+    if (!estado.motor.modelo || deChat.indexOf(estado.motor.modelo) < 0) estado.motor.modelo = deChat[0];
+    guardarEstado();
+    dibujarModelos();
+    dibujarEstadoMotor();
+    if (autoMotorReintento){ clearTimeout(autoMotorReintento); autoMotorReintento = null; }
+    try { localStorage.setItem("maquina-iris-the80s-motor", JSON.stringify({ direccion: base, modelo: estado.motor.modelo })); } catch (e) {}
+    if (eraDistinto || motivo === "inicio" || autoMotorAvisado)
+      registroAnadir("Motor conectado automáticamente: " + estado.motor.modelo + " en " + base + ". Calentándolo para que esté listo.");
+    autoMotorAvisado = false;
+    calentarModelo("automatico");
+    if (reanudacionPendienteMotor && !colaCorriendo){
+      reanudacionPendienteMotor = false;
+      reanudacionIntentada = false;
+      setTimeout(comprobarReanudacionAutomatica, 400);
+    }
+    setTimeout(arranqueAutomaticoTrasMotor, 500);
+    return true;
+  } catch (e) {
+    modeloEstado = "sin-conexion";
+    pintarEstadoModelo();
+    if (!autoMotorAvisado){
+      autoMotorAvisado = true;
+      registroAnadir("El motor no responde todavía en " + (estado.motor.direccion || "http://localhost:1234") + ": no toques nada, se conecta solo en cuanto Bionic/LM Studio esté abierto. Lo sigo intentando cada 30 segundos.");
+    }
+    if (autoMotorReintento) clearTimeout(autoMotorReintento);
+    autoMotorReintento = setTimeout(function(){ autoMotorReintento = null; conexionAutomaticaMotor("reintento"); }, 30000);
+    return false;
+  } finally {
+    autoMotorEnCurso = false;
+  }
+}
+document.addEventListener("visibilitychange", function(){
+  if (document.visibilityState === "visible" && typeof modeloEstado !== "undefined" && modeloEstado !== "listo" && !modeloCalentandoPromesa) conexionAutomaticaMotor("volver");
+});
+/* Red de seguridad del motor (v47): cada 60 s, si el modelo
+   no está «listo» y no hay nada en curso, la conexión
+   automática se vuelve a intentar. Pase lo que pase al abrir,
+   la app acaba conectándose sola en cuanto Bionic responda. */
+setInterval(function(){
+  if (typeof modeloEstado !== "undefined" && modeloEstado !== "listo" && !modeloCalentandoPromesa && !autoMotorEnCurso) conexionAutomaticaMotor("vigia-motor");
+}, 60000);
 function dibujarModelos(){
   var sel = $("campo-modelo");
   var lista = ordenarModelos((estado.motor.modelos || []).filter(esDeChat));
@@ -3518,6 +3796,7 @@ function registroAnadir(texto){
   estado.registroDia = hoyClave;
   if (!Array.isArray(estado.registro)) estado.registro = [];
   estado.registro.push({ hora: horaRegistro(), texto: String(texto || "") });
+  ultimaActividadCola = Date.now();
   if (estado.registro.length > 5000) estado.registro = estado.registro.slice(-5000);
   registroPintar();
   guardarEstado();
@@ -3997,10 +4276,14 @@ function calentarModelo(motivo){
 async function esperarModeloListo(){
   if (modeloEstado === "listo" && modeloCalentadoId === (estado.motor.modelo || "")) return true;
   registroVivoIniciar("espera-carga");
+  var avisoCarga = setTimeout(function(){
+    registroAnadir("El modelo lleva más de 90 s cargando en Bionic: la carga es cosa suya; en cuanto esté listo, la petición sale sola, sin que toques nada.");
+  }, 90000);
   try {
     if (modeloCalentandoPromesa) return await modeloCalentandoPromesa;
     return await calentarModelo("empezar");
   } finally {
+    clearTimeout(avisoCarga);
     registroVivoTerminar();
   }
 }
@@ -4021,8 +4304,8 @@ async function esperarModeloListo(){
 function limitesLM(){
   var w = (typeof window !== "undefined" && window.__limitesLM) || {};
   return {
-    sinFragmentoMs: (typeof w.sinFragmentoMs === "number" && w.sinFragmentoMs > 0) ? w.sinFragmentoMs : 600000,
-    corteMs: (typeof w.corteMs === "number" && w.corteMs > 0) ? w.corteMs : 300000,
+    sinFragmentoMs: (typeof w.sinFragmentoMs === "number" && w.sinFragmentoMs > 0) ? w.sinFragmentoMs : 300000,
+    corteMs: (typeof w.corteMs === "number" && w.corteMs > 0) ? w.corteMs : 180000,
     reintentos: (typeof w.reintentos === "number" && w.reintentos >= 0) ? Math.floor(w.reintentos) : 3
   };
 }
@@ -4206,8 +4489,17 @@ async function peticionLMReal(base, modelo, mensajes, maxTokens, inicioMs){
    guarda el resumen de la pieza al terminar, salga bien o mal. */
 async function peticionLM(base, modelo, mensajes, maxTokens, inicioMs){
   motorVivoIniciar(modelo);
+  var t0P = Date.now();
+  var ultimoAvisoP = 0;
+  var avisoP = setInterval(function(){
+    var s = Math.round((Date.now() - t0P) / 1000);
+    if (s >= 120 && Date.now() - ultimoAvisoP >= 180000){
+      ultimoAvisoP = Date.now();
+      registroAnadir("La pieza lleva " + Math.round(s / 60) + " min en el motor: si Bionic está generando, es una pieza larga y va bien; si Bionic no se mueve, el corte de silencio la cortará y se reintentará sola.");
+    }
+  }, 5000);
   try { return await peticionLMReal(base, modelo, mensajes, maxTokens, inicioMs); }
-  finally { motorVivoTerminar(); }
+  finally { clearInterval(avisoP); motorVivoTerminar(); }
 }
 async function chatLM(mensajes, maxTokens, opciones){
   opciones = opciones || {};
@@ -4347,6 +4639,150 @@ function eliminarLibroDeVerdad(id){
   guardarEstado();
   registroAnadir("Libro eliminado de esta copia: «" + titulo + "»");
 }
+/* Duplicados (v55): las importaciones repetidas dejaron
+   títulos dos y tres veces («(copia importada)»). Esta
+   herramienta agrupa por título base, enseña cada copia con
+   sus números y, por título y con confirmación, deja solo
+   la buena: la de más palabras. */
+function tituloBaseImportado(t){
+  return String(t || "").toLowerCase().replace(/\s*\(copia importada\)\s*/g, " ").replace(/\s+/g, " ").trim();
+}
+function estadisticasLibro(l){
+  var caps = l.capitulos || [];
+  var conTexto = 0, palabrasTotal = 0, conNota = 0;
+  caps.forEach(function(c){ var p = palabras(c.texto); if (p > 0) conTexto++; palabrasTotal += p; if (typeof c.nota === "number") conNota++; });
+  return { caps: caps.length, conTexto: conTexto, palabras: palabrasTotal, conNota: conNota };
+}
+function buscarDuplicados(){
+  var grupos = {};
+  estado.libros.forEach(function(l){
+    var clave = tituloBaseImportado(l.titulo);
+    if (!clave) return;
+    if (!grupos[clave]) grupos[clave] = [];
+    grupos[clave].push(l);
+  });
+  var repetidos = Object.keys(grupos).filter(function(k){ return grupos[k].length > 1; });
+  if (!repetidos.length){
+    mostrarModal("🧹 Libros duplicados", "<p>No he encontrado ningún título repetido en tu biblioteca: cada libro está una sola vez.</p>", [{ texto: "Cerrar", clase: "btn-dorado" }]);
+    return;
+  }
+  var html = "<p>Estos títulos están repetidos. La buena es la de más palabras, la más completa; a igualdad, la más revisada. Las demás son copias de las importaciones. Puedes hacerlo título a título aquí mismo, o con todos a la vez con el botón de abajo: la buena de cada título no se toca.</p>";
+  var plan = [];
+  repetidos.forEach(function(clave, gi){
+    var copias = grupos[clave].map(function(l){ return { libro: l, st: estadisticasLibro(l) }; });
+    copias.sort(function(a, b){ return (b.st.palabras - a.st.palabras) || (b.st.conNota - a.st.conNota) || (b.st.conTexto - a.st.conTexto); });
+    var buena = copias[0];
+    plan.push({ buena: buena.libro, sobran: copias.slice(1).map(function(c){ return c.libro; }) });
+    html += "<p><b>" + esc(buena.libro.titulo || "Sin título") + "</b> — " + copias.length + " copias:<br>" +
+      copias.map(function(c, ci){ return (ci === 0 ? "⭐ Se queda: " : "Se borra: ") + "«" + esc(c.libro.titulo || "Sin título") + "» · " + c.st.conTexto + "/" + c.st.caps + " capítulos con texto · " + c.st.palabras.toLocaleString("es-ES") + " palabras · " + c.st.conNota + " revisados"; }).join("<br>") +
+      "</p><p><button type=\"button\" class=\"btn-dorado\" id=\"dup-fuera-" + gi + "\">Dejar solo la buena de este título</button></p>";
+  });
+  var totalSobran = plan.reduce(function(s, p){ return s + p.sobran.length; }, 0);
+  var botonesDup = [
+    { texto: "Dejar solo la mejor de TODOS los títulos (borrar " + totalSobran + " copias)", clase: "btn-dorado", accion: function(){
+      mostrarModal("¿Dejar solo la mejor de todos?", "<p>Se analiza cada título repetido y se queda la copia más completa: la de más palabras y, a igualdad, la más revisada. Se borran <b>" + totalSobran + " copias</b> de <b>" + plan.length + " títulos</b>. Las buenas no se tocan. Esto no se puede deshacer.</p>", [
+        { texto: "Sí, dejar solo las mejores", clase: "btn-dorado", accion: function(){
+          var borradas = 0;
+          plan.forEach(function(p){ p.sobran.forEach(function(l){ eliminarLibroDeVerdad(l.id); borradas++; }); });
+          registroAnadir("Duplicados: limpieza completa, " + borradas + " copia(s) borradas; queda la mejor de cada título.");
+          guardarEstado();
+          dibujarInicio();
+          buscarDuplicados();
+        } },
+        { texto: "Cancelar", clase: "" }
+      ]);
+    } },
+    { texto: "Cerrar", clase: "" }
+  ];
+  mostrarModal("🧹 Libros duplicados (" + repetidos.length + " títulos repetidos)", html, botonesDup);
+  plan.forEach(function(p, gi){
+    var b = $("dup-fuera-" + gi);
+    if (!b) return;
+    b.addEventListener("click", function(){
+      var nombres = p.sobran.map(function(l){ return "«" + (l.titulo || "Sin título") + "»"; }).join(", ");
+      mostrarModal("¿Borrar las copias?", "<p>Se queda <b>«" + esc(p.buena.titulo || "Sin título") + "»</b> y se borran " + p.sobran.length + " copia(s): " + esc(nombres) + ".</p><p>Esto no se puede deshacer.</p>", [
+        { texto: "Sí, borrar las copias", clase: "btn-dorado", accion: function(){
+          p.sobran.forEach(function(l){ eliminarLibroDeVerdad(l.id); });
+          registroAnadir("Duplicados: me quedo con «" + (p.buena.titulo || "Sin título") + "» y borro " + p.sobran.length + " copia(s).");
+          guardarEstado();
+          dibujarInicio();
+          buscarDuplicados();
+        } },
+        { texto: "Cancelar", clase: "" }
+      ]);
+    });
+  });
+}
+$("btn-duplicados").addEventListener("click", buscarDuplicados);
+/* Auditoría de la biblioteca (v58): pasa libro por libro y
+   comprueba que todo cuadra con su biblia, su escaleta y su
+   plan. Sin motor, al instante; lo torcido de datos se
+   repara en el acto y lo demás queda dicho por libro. */
+function auditarBiblioteca(){
+  var reparados = 0;
+  var conAvisos = [];
+  estado.libros.forEach(function(l){
+    var avisos = [];
+    if (repararFasesLibro(l)){ reparados++; avisos.push("traía datos sueltos en vez de texto: reparados en el acto"); }
+    var fases = [["personajes", "personajes"], ["biblia", "biblia"], ["escaleta", "escaleta"], ["dialogo", "diálogo"], ["estilo", "estilo"]];
+    var faltan = fases.filter(function(f){ return !faseComoTexto(l[f[0]]).trim(); }).map(function(f){ return f[1]; });
+    if (faltan.length) avisos.push("le faltan fases: " + faltan.join(", ") + " (la cola las crea sola al llegar)");
+    var caps = l.capitulos || [];
+    var conTexto = caps.filter(function(c){ return palabras(c.texto) > 0; }).length;
+    var objetivo = objetivoCapitulosDe(l);
+    if (objetivo > caps.length) avisos.push("está a medias: trae " + caps.length + " capítulo(s) y su plan marca " + objetivo + " (la cola crea y escribe los que faltan)");
+    else if (conTexto < caps.length) avisos.push("tiene " + (caps.length - conTexto) + " capítulo(s) en blanco por escribir");
+    var sinMedir = caps.filter(function(c){ return palabras(c.texto) > 0 && typeof c.nota !== "number"; }).length;
+    if (sinMedir) avisos.push(sinMedir + " capítulo(s) escrito(s) sin revisar (Lector 0) todavía");
+    var sucios = caps.filter(function(c){ return palabras(c.texto) > 0 && typeof c.nota === "number" && !correctorLimpio(c); }).length;
+    if (sucios) avisos.push(sucios + " capítulo(s) con el Corrector pendiente");
+    if (avisos.length) conAvisos.push({ titulo: l.titulo || "Sin título", avisos: avisos });
+  });
+  var grupos = {};
+  estado.libros.forEach(function(l){
+    var clave = tituloBaseImportado(l.titulo);
+    if (clave) grupos[clave] = (grupos[clave] || 0) + 1;
+  });
+  var nDuplicados = Object.keys(grupos).filter(function(k){ return grupos[k] > 1; }).length;
+  var nHuecos = estado.libros.filter(function(l){ return esHueco(l); }).length;
+  var sinRevisarTerm = estado.libros.filter(function(l){
+    return (l.estadoLibro === "Listo para KDP" || l.estadoLibro === "Publicado") && !(l.capitulos || []).some(function(c){ return typeof c.nota === "number"; });
+  });
+  if (reparados) guardarEstado();
+  registroAnadir("🔍 Auditoría de la biblioteca: " + estado.libros.length + " libro(s) · " + reparados + " reparado(s) · " + conAvisos.length + " con avisos · " + nDuplicados + " título(s) duplicado(s) · " + nHuecos + " posible(s) hueco(s).");
+  var html = "<p>He pasado por tus <b>" + estado.libros.length + " libros</b>, uno a uno, comprobando que los datos vienen como deben, que las fases (personajes, biblia, escaleta, diálogo y estilo) están, y que el plan de capítulos cuadra con lo que hay escrito y revisado.</p>" +
+    "<p>✔ Datos reparados en el acto: <b>" + reparados + "</b> · Libros con avisos: <b>" + conAvisos.length + "</b> · Títulos duplicados: <b>" + nDuplicados + "</b> · Posibles huecos: <b>" + nHuecos + "</b></p>";
+  if (sinRevisarTerm.length) html += "<p>⚠ <b>" + sinRevisarTerm.length + "</b> de los que figuran como terminados no tienen ni una sola revisión hecha: son borradores completos, no libros listos. Abajo tienes el botón para pasarlos a «En curso» y que la cola los revise.</p>";
+  if (conAvisos.length){
+    html += conAvisos.map(function(x){
+      return "<p><b>«" + esc(x.titulo) + "»</b><br>" + x.avisos.map(function(a){ return "· " + esc(a); }).join("<br>") + "</p>";
+    }).join("");
+  } else {
+    html += "<p>Todo cuadra: ningún libro trae avisos.</p>";
+  }
+  html += "<p>La revisión de contenido contra la biblia —capítulo a capítulo, con el motor— es la revisión de la cola de siempre: los avisos de arriba te dicen a qué libros les falta todavía.</p>";
+  var botonesAuditoria = [
+    { texto: "🧹 Ver duplicados", clase: "", accion: function(){ buscarDuplicados(); } },
+    { texto: "🧹 Ver huecos", clase: "", accion: function(){ abrirHuecos(); } }
+  ];
+  if (sinRevisarTerm.length){
+    botonesAuditoria.push({ texto: "Pasar a «En curso» los " + sinRevisarTerm.length + " terminados sin revisar", clase: "", accion: function(){
+      mostrarModal("¿Pasar a «En curso»?", "<p>Estos " + sinRevisarTerm.length + " libro(s) están en «★ Libros terminados» pero no tienen ni una sola revisión hecha: son borradores completos, no libros listos. Al pasarlos a «En curso», la cola los revisa y los corrige como a los demás. No se toca ni una palabra de su texto.</p>", [
+        { texto: "Sí, pasarlos a «En curso»", clase: "btn-dorado", accion: function(){
+          sinRevisarTerm.forEach(function(l){ l.estadoLibro = "En curso"; });
+          guardarEstado();
+          registroAnadir("Auditoría: " + sinRevisarTerm.length + " libro(s) pasan de «terminados» a «En curso» porque no estaban revisados.");
+          dibujarInicio();
+          auditarBiblioteca();
+        } },
+        { texto: "Cancelar", clase: "" }
+      ]);
+    } });
+  }
+  botonesAuditoria.push({ texto: "Cerrar", clase: "btn-dorado" });
+  mostrarModal("🔍 Revisar toda la biblioteca", html, botonesAuditoria);
+}
+$("btn-auditar").addEventListener("click", auditarBiblioteca);
 function pedirEliminarLibro(libro, alTerminar){
   if (!libro) return;
   mostrarModal("Eliminar «" + esc(libro.titulo || "Sin título") + "»",
@@ -4388,8 +4824,12 @@ function clasificarImportado(l){
   var estadoTraido = (l.estadoLibro === "Listo para KDP" || l.estadoLibro === "Publicado") ? l.estadoLibro : "";
   var terminado = completo || !!estadoTraido;
   var sinRevisar = terminado && !caps.some(function(c){ return typeof c.nota === "number"; });
+  /* Honestidad de la etiqueta (v61): completo no es listo.
+     Un borrador con todos los capítulos pero sin ni una
+     sola revisión entra en «En curso», para que la cola lo
+     revise; solo es «Listo para KDP» el que trae revisión. */
   return { completo: completo, terminado: terminado, sinRevisar: sinRevisar,
-           estadoFinal: estadoTraido || (terminado ? "Listo para KDP" : "En curso") };
+           estadoFinal: estadoTraido || (terminado && !sinRevisar ? "Listo para KDP" : "En curso") };
 }
 function aplicarPlegados(){
   var ui = uiDe(estado);
@@ -4441,15 +4881,15 @@ function dibujarTerminadosInicio(){
    con el Corrector limpio, sobre tres veces el total. Sin
    capítulos, 0. Sirve para ordenar «Mis libros en curso». */
 function deQueVaDe(libro){
-  var s = (libro.sinopsis || "").trim();
+  var s = faseComoTexto(libro.sinopsis).trim();
   if (s) return s;
-  s = (libro.idea || "").trim();
+  s = faseComoTexto(libro.idea).trim();
   if (s) return s;
-  return (libro.biblia || "").trim();
+  return faseComoTexto(libro.biblia).trim();
 }
 function motivosHueco(libro){
   var m = [];
-  var t = (libro.titulo || "").trim();
+  var t = faseComoTexto(libro.titulo).trim();
   if (!t || /^(sin título|sin titulo|libro \d+|nueva novela|nuevo libro|sin nombre)$/i.test(t)) m.push("no tiene título de verdad" + (t ? " («" + t + "»)" : ""));
   if (!deQueVaDe(libro)) m.push("no tiene historia guardada (ni sinopsis, ni idea, ni biblia)");
   if (!(libro.personajes || "").trim()) m.push("no tiene personajes");
@@ -4506,6 +4946,7 @@ function dibujarInicio(){
     if (d) return d;
     return (a.titulo || "").localeCompare(b.titulo || "", "es");
   }).forEach(function(libro){
+    try {
     var totalPalabras = libro.capitulos.reduce(function(s, c){ return s + palabras(c.texto); }, 0);
     var conTexto = libro.capitulos.filter(function(c){ return palabras(c.texto) > 0; }).length;
     var notas = libro.capitulos.filter(function(c){ return typeof c.nota === "number"; });
@@ -4539,11 +4980,18 @@ function dibujarInicio(){
     });
     div.appendChild(botonEliminarLibro(libro, function(){ dibujarInicio(); }));
     zona.appendChild(div);
+    } catch (e) {
+      registroAnadir("⚠ La tarjeta de «" + String(libro.titulo || "Sin título") + "» no se ha podido pintar: " + (e && e.message ? e.message : e));
+      var divFallo = document.createElement("div");
+      divFallo.className = "tarjeta";
+      divFallo.innerHTML = '<p class="titulo-libro">' + esc(String(libro.titulo || "Sin título")) + '</p><p class="de-que-va sin-resumen">⚠ Este libro trae un dato raro y su tarjeta no se pinta; el libro está a salvo en tu biblioteca.</p>';
+      zona.appendChild(divFallo);
+    }
   });
-  dibujarTerminadosInicio();
-  aplicarPlegados();
-  dibujarSagasInicio();
-  dibujarColaInicio();
+  try { dibujarTerminadosInicio(); } catch (e) { registroAnadir("⚠ La lista de terminados no se ha podido pintar: " + (e && e.message ? e.message : e)); }
+  try { aplicarPlegados(); } catch (e) {}
+  try { dibujarSagasInicio(); } catch (e) { registroAnadir("⚠ Las sagas del inicio no se han podido pintar: " + (e && e.message ? e.message : e)); }
+  try { dibujarColaInicio(); } catch (e) {}
 }
 $("btn-plegar-curso").addEventListener("click", function(){
   estado.ui = uiDe(estado);
@@ -4558,8 +5006,336 @@ $("btn-plegar-terminados").addEventListener("click", function(){
   aplicarPlegados();
 });
 $("btn-huecos").addEventListener("click", abrirHuecos);
+
+/* ============ Títulos para los libros sin título (v68) ====
+   Libros sin título de verdad (vacío o genérico: «Libro
+   28», «Nueva novela», «Sin título») pero CON historia:
+   biblia, escaleta, personajes o capítulos con texto. A
+   esos no hay que borrarlos: hay que ponerles nombre. La
+   ventana enseña de qué va cada uno y dos caminos: que el
+   motor proponga 6 títulos desde su propio material y
+   elegir uno, o escribirlo a mano. */
+function tituloEsGenerico(l){
+  var t = faseComoTexto(l.titulo).trim();
+  return !t || /^(sin título|sin titulo|libro \d+|nueva novela|nuevo libro|sin nombre)$/i.test(t);
+}
+function libroTieneHistoria(l){
+  if (deQueVaDe(l)) return true;
+  if (faseComoTexto(l.personajes).trim()) return true;
+  if (faseComoTexto(l.escaleta).trim()) return true;
+  return (l.capitulos || []).some(function(c){ return palabras(c.texto) > 0; });
+}
+function librosSinTitulo(){
+  return estado.libros.filter(function(l){ return tituloEsGenerico(l) && libroTieneHistoria(l); });
+}
+function ponerTituloLibro(l, nuevo){
+  nuevo = (nuevo || "").trim();
+  if (!nuevo) return;
+  var antes = l.titulo;
+  l.titulo = nuevo.replace(/\s*\(copia importada\)\s*/gi, " ").replace(/\s{2,}/g, " ").trim();
+  if (typeof l.coverPrompt === "string" && l.coverPrompt) l.coverPrompt = promptDeLibro(l);
+  guardarEstado();
+  registroAnadir("Título puesto: «" + (antes || "Sin título") + "» ahora es «" + l.titulo + "».");
+  dibujarInicio();
+  abrirTitulos();
+}
+async function pedirTitulosConMotor(l, boton){
+  var antes = boton.textContent;
+  boton.disabled = true;
+  boton.textContent = "Pidiendo títulos a tu motor…";
+  var material = "";
+  var sin = faseComoTexto(l.sinopsis).trim() || sinopsisDeLibro(l);
+  if (sin) material += "SINOPSIS:\n" + sin.slice(0, 900);
+  var bib = faseComoTexto(l.biblia).trim();
+  if (bib) material += (material ? "\n\n" : "") + "BIBLIA:\n" + bib.slice(0, 1800);
+  var pers = faseComoTexto(l.personajes).trim();
+  if (pers) material += "\n\nPERSONAJES:\n" + pers.slice(0, 800);
+  var caps = l.capitulos || [];
+  for (var i = 0; i < caps.length; i++){
+    var t = (caps[i].texto || "").trim();
+    if (t.length > 200){ material += "\n\nARRANQUE DEL PRIMER CAPÍTULO:\n" + t.slice(0, 1200); break; }
+  }
+  try {
+    var texto = await chatLM([
+      { role: "system", content: SISTEMA_ESCRITORA },
+      { role: "user", content: "Esta novela no tiene título todavía. Propón 6 títulos DIFERENTES entre sí para ella, sacados de SU historia: sus personajes, su lugar, su conflicto, una imagen o una frase suya. Género: " + ((l.generos || []).concat(l.subgeneros || []).join(", ") || "ficción") + ".\n\nReglas:\n- Títulos de novela de verdad: cortos y con gancho, de 2 a 7 palabras.\n- Nada de títulos genéricos que valgan para cualquier libro.\n- Sin subtítulos ni dos puntos.\n- Formato EXACTO: solo los títulos, uno tras otro, empezando cada uno con «TÍTULO 1:», «TÍTULO 2:» y así hasta «TÍTULO 6:», sin nada más.\n\nMATERIAL DEL LIBRO:\n" + material }
+    ], 500, { pedir: "títulos para un libro sin título" });
+    var opcionesTit = [];
+    (texto || "").split("\n").forEach(function(ln){
+      var m = ln.match(/T[IÍ]TULO\s*\d+\s*[:\.\-]\s*(.+)/i);
+      if (m){ var limpio = m[1].replace(/^[«"“”]+|[»"“”]+$/g, "").trim(); if (limpio) opcionesTit.push(limpio); }
+    });
+    if (!opcionesTit.length && (texto || "").trim()){
+      mostrarModal("El motor ha respondido esto", "<p>No he sabido sacar los títulos de su respuesta; aquí está tal cual, por si quieres copiar el que te guste y ponerlo con «✍ Escribirlo yo»:</p><p>" + esc(texto).replace(/\n/g, "<br>") + "</p>", [{ texto: "Cerrar", clase: "btn-dorado" }]);
+    } else if (!opcionesTit.length){
+      mostrarModal("Sin respuesta", "<p>El motor no ha devuelto títulos. Prueba otra vez.</p>", [{ texto: "Cerrar", clase: "btn-dorado" }]);
+    } else {
+      mostrarModal("Títulos para este libro", "<p>De qué va: " + esc(deQueVaDe(l) || "sin resumen guardado") + "</p><p>Toca el que te guste y se pone en el acto:</p>", opcionesTit.map(function(tit){
+        return { texto: tit, clase: "", accion: function(){ ponerTituloLibro(l, tit); } };
+      }).concat([{ texto: "Cancelar", clase: "" }]));
+    }
+  } catch (e) {
+    registroAnadir("Títulos con el motor: no ha salido (" + (e && e.message ? e.message : e) + ").");
+    mostrarModal("El motor no ha respondido", "<p>No se han podido pedir los títulos: " + esc(e && e.message ? e.message : String(e)) + "</p>", [{ texto: "Cerrar", clase: "btn-dorado" }]);
+  }
+  boton.disabled = false;
+  boton.textContent = antes;
+}
+/* ============ Volver a revisar un terminado (v71) ====
+   Un libro dado por terminado que sigue DENTRO de la app
+   puede volver a revisión: pasa a «En curso», se le
+   quitan las notas de la revisión anterior (el texto no
+   se toca, ni una palabra) y la cola lo coge entero otra
+   vez: ella decide lo hecho por las notas y el Corrector,
+   así que sin notas lo mide y lo corrige todo de nuevo. */
+/* ============ Contexto reconstruido desde los capítulos (v72) ====
+   Un libro subido ya terminado trae sus capítulos pero
+   ninguna biblia, personajes ni escaleta: revisar eso sin
+   contexto es no saber por dónde cogerlo. Si una pasada
+   (la cola o el botón de revisar) ve que faltan y el
+   libro ya tiene texto, ese contexto se reconstruye desde
+   sus propios capítulos antes de medir. */
+var contextoIntentadoSesion = {};
+function contextoQueFalta(l){
+  return ["biblia", "personajes", "escaleta"].filter(function(f){ return !faseComoTexto(l[f]).trim(); });
+}
+async function reconstruirContextoDesdeCapitulos(libro){
+  var faltan = contextoQueFalta(libro);
+  if (!faltan.length) return false;
+  registroAnadir("A «" + (libro.titulo || "Sin título") + "» le falta " + faltan.map(function(f){ return CANDADO_FASES[f].nombre; }).join(", ") + " y ya tiene capítulos: reconstruyo ese contexto desde su propio texto…");
+  var caps = libro.capitulos || [];
+  var resumen = "";
+  caps.forEach(function(c, i){
+    var t = (c.texto || "").trim();
+    if (t) resumen += "\n\n— Capítulo " + (i + 1) + " (empieza así): " + t.slice(0, 320);
+  });
+  var primero = (caps.length && (caps[0].texto || "").trim()) || "";
+  var ultimoCap = caps[caps.length - 1];
+  var ultimo = (ultimoCap && (ultimoCap.texto || "").trim()) || "";
+  var material = "ARRANQUE DEL LIBRO:\n" + primero.slice(0, 1600)
+    + (ultimo && ultimo !== primero ? "\n\nCIERRE DEL ÚLTIMO CAPÍTULO:\n" + ultimo.slice(-1200) : "")
+    + "\n\nCÓMO EMPIEZA CADA CAPÍTULO:" + resumen.slice(0, 9000);
+  var texto = await chatLM([
+    { role: "system", content: SISTEMA_ESCRITORA },
+    { role: "user", content: "Este libro ya está ESCRITO pero se subió sin su biblia, sin sus personajes y sin su escaleta. Léete el material y reconstruye SOLO lo que falte de estas piezas: " + faltan.join(", ") + ". Todo sale del texto: no inventes nada que no se vea en él.\n\nFormato EXACTO, con estas marcas, solo las piezas que falten y en este orden:\nBIBLIA:\n(la biblia del libro: premisa, mundo y sus reglas, tono, temas, lo que no puede contradecirse)\nPERSONAJES:\n(cada personaje con su papel, su deseo, su defecto y cómo habla)\nESCALETA:\n(capítulo a capítulo, una o dos frases por capítulo de lo que pasa)\n\nMATERIAL DEL LIBRO «" + (libro.titulo || "Sin título") + "»:\n" + material }
+  ], 3200, { pedir: "reconstruir el contexto de «" + (libro.titulo || "Sin título") + "»" });
+  var bloquesCtx = { biblia: "", personajes: "", escaleta: "" };
+  var actualCtx = null;
+  (texto || "").split("\n").forEach(function(ln){
+    var mLn = ln.match(/^\s*(BIBLIA|PERSONAJES|ESCALETA)\s*:\s*(.*)$/i);
+    if (mLn){ actualCtx = mLn[1].toLowerCase(); if (mLn[2]) bloquesCtx[actualCtx] += (bloquesCtx[actualCtx] ? "\n" : "") + mLn[2]; return; }
+    if (actualCtx) bloquesCtx[actualCtx] += (bloquesCtx[actualCtx] ? "\n" : "") + ln;
+  });
+  var puestasCtx = [];
+  faltan.forEach(function(f){
+    var bCtx = (bloquesCtx[f] || "").trim();
+    if (bCtx){ libro[f] = bCtx; puestasCtx.push(CANDADO_FASES[f].nombre); }
+  });
+  if (puestasCtx.length){
+    guardarEstado();
+    registroAnadir("Contexto reconstruido de «" + (libro.titulo || "Sin título") + "»: " + puestasCtx.join(", ") + ". La revisión ya tiene de dónde agarrarse.");
+  } else {
+    registroAnadir("«" + (libro.titulo || "Sin título") + "»: el motor no ha devuelto el contexto en su formato; la revisión sigue sin él.");
+  }
+  return puestasCtx.length > 0;
+}
+/* ============ Tareas de la cola, a la vista (v73) ====
+   El listado que David pidió: por libro, en el orden de
+   la cola, qué tareas le quedan (contexto, fases,
+   escribir, revisar, corrector) y cuál se está haciendo
+   ahora mismo, señalada. Se refresca solo cada 5 s y no
+   repinta si nada ha cambiado. */
+var tareasColaUltimoHtml = "";
+function tareasDeLibroCola(l){
+  var t = [];
+  if (!l || !l.capitulos) return t;
+  var conTexto = l.capitulos.filter(function(c){ return palabras(c.texto) > 0; }).length;
+  var enBlanco = [], sinMedir = [], sinCorrector = [];
+  l.capitulos.forEach(function(c, i){
+    if (palabras(c.texto) === 0 || c.parcial) enBlanco.push(i + 1);
+    else if (typeof c.nota !== "number") sinMedir.push(i + 1);
+    else if (!correctorLimpio(c)) sinCorrector.push(i + 1);
+  });
+  if (conTexto && contextoQueFalta(l).length) t.push("🧭 reconstruir su contexto (" + contextoQueFalta(l).join(", ") + ")");
+  if (enBlanco.length && (faseQueFaltaCandado(l) || !String(l.dialogo || "").trim() || !String(l.estilo || "").trim())) t.push("🧩 crear lo que falte (personajes, biblia, escaleta, diálogo o estilo)");
+  function listaCaps(arr){ return arr.length > 10 ? arr.slice(0, 10).join(", ") + "…" : arr.join(", "); }
+  if (enBlanco.length) t.push("✍ escribir " + enBlanco.length + " capítulo(s): " + listaCaps(enBlanco));
+  if (sinMedir.length) t.push("📏 revisar " + sinMedir.length + " capítulo(s): " + listaCaps(sinMedir));
+  if (sinCorrector.length) t.push("🧹 corrector en " + sinCorrector.length + " capítulo(s): " + listaCaps(sinCorrector));
+  return t;
+}
+function dibujarTareasCola(){
+  var zona = $("cola-tareas");
+  if (!zona) return;
+  var motorEl = $("cola-tareas-motor");
+  var cola = estado.colaContinuar;
+  var tm = estado.trabajoEnMarcha;
+  var motorTxt = "Motor en vivo: " + (motorVivo.modelo || "sin modelo cargado") + " · " + (typeof modeloEstado !== "undefined" ? String(modeloEstado).replace(/-/g, " ") : "sin comprobar") + (motorVivo.activo ? " · generando ahora (" + motorVivo.palabras + " palabras en esta pieza)" : "");
+  if (motorEl && motorEl.textContent !== motorTxt) motorEl.textContent = motorTxt;
+  if (!cola || !cola.librosIds || !cola.librosIds.length){
+    var vacioT = '<p class="suave">La cola está vacía: no hay tareas.</p>';
+    if (tareasColaUltimoHtml !== vacioT){ tareasColaUltimoHtml = vacioT; zona.innerHTML = vacioT; }
+    return;
+  }
+  var htmlT = "";
+  cola.librosIds.forEach(function(id, idx){
+    var l = estado.libros.find(function(x){ return x.id === id; });
+    if (!l) return;
+    var hechoT = libroColaHecho(l);
+    var esAhora = !!(tm && tm.libroId === id && (cola.enMarcha || motorVivo.activo));
+    htmlT += '<div class="tarea-fila' + (esAhora ? " tarea-ahora" : "") + '"><p style="margin:0"><b>' + (idx + 1) + ". " + esc(l.titulo || "Sin título") + "</b>" + (hechoT ? ' · <span class="etiqueta">✓ hecho</span>' : "") + "</p>";
+    if (esAhora) htmlT += '<p style="margin:4px 0 0"><b>▶ AHORA:</b> ' + esc(tm.fase || "trabajando") + (typeof tm.capitulo === "number" && (tm.fase || "").indexOf("capítulo") < 0 ? " · capítulo " + (tm.capitulo + 1) : "") + "</p>";
+    if (!hechoT) tareasDeLibroCola(l).forEach(function(x){ htmlT += '<p class="suave" style="margin:2px 0 0">· ' + esc(x) + "</p>"; });
+    htmlT += "</div>";
+  });
+  if (htmlT !== tareasColaUltimoHtml){ tareasColaUltimoHtml = htmlT; zona.innerHTML = htmlT; }
+}
+
+/* ============ El prompt de carátula, exacto (v73) ====
+   Antes de preparar el prompt, el motor analiza el
+   libro: género, subgénero, temática y tono, y su
+   biblia, su escaleta, sus personajes, su sinopsis y su
+   arranque. De ahí fija los datos exactos de la imagen
+   —sobre todo el SEXO de quien sale: en los libros LGTB
+   de David salió una mujer donde tenía que salir un
+   hombre porque el prompt no lo decía—. El análisis se
+   guarda con el libro y el prompt lo lleva como órdenes. */
+function datosCaratulaDeLibro(l){
+  var arranque = "";
+  var caps = l.capitulos || [];
+  for (var i = 0; i < caps.length; i++){ var tA = (caps[i].texto || "").trim(); if (tA.length > 200){ arranque = tA.slice(0, 900); break; } }
+  return {
+    titulo: l.titulo || "Sin título",
+    clasificacion: "Género: " + (l.generos || []).join(", ") + " · Subgénero: " + (l.subgeneros || []).join(", ") + " · Temática: " + (l.tematicas || []).join(", ") + " · Tono: " + (l.tonoSexual || ""),
+    sinopsis: sinopsisDeLibro(l),
+    biblia: faseComoTexto(l.biblia),
+    escaleta: faseComoTexto(l.escaleta),
+    personajes: faseComoTexto(l.personajes),
+    arranque: arranque,
+    escena: faseComoTexto(l.idea)
+  };
+}
+async function analizarCaratulaDeLibro(datos){
+  var material = "CLASIFICACIÓN DEL LIBRO: " + (datos.clasificacion || "");
+  if (datos.sinopsis) material += "\n\nSINOPSIS:\n" + String(datos.sinopsis).slice(0, 900);
+  if (datos.biblia) material += "\n\nBIBLIA:\n" + String(datos.biblia).slice(0, 2000);
+  if (datos.escaleta) material += "\n\nESCALETA:\n" + String(datos.escaleta).slice(0, 1500);
+  if (datos.personajes) material += "\n\nPERSONAJES:\n" + String(datos.personajes).slice(0, 1500);
+  if (datos.escena) material += "\n\nIDEA / ESCENA SEMILLA:\n" + String(datos.escena).slice(0, 500);
+  if (datos.arranque) material += "\n\nARRANQUE DEL LIBRO:\n" + String(datos.arranque).slice(0, 900);
+  var texto = await chatLM([
+    { role: "system", content: SISTEMA_ESCRITORA },
+    { role: "user", content: "Vas a fijar los datos EXACTOS para la carátula de la novela «" + datos.titulo + "». Analiza su clasificación (género, subgénero, temática y tono) y su material (biblia, escaleta, personajes, sinopsis). La imagen se generará desde estos datos: si te equivocas en el sexo de quien sale o en la temática, la carátula sale mal. Todo sale del material; si un dato no consta, escribe «no consta» en su línea, no lo inventes.\n\nFormato EXACTO, una línea por dato, con estas marcas:\nPROTAGONISTA: nombre y quién es\nSEXO DEL PROTAGONISTA: hombre o mujer, el que conste en el material\nEDAD Y ASPECTO: edad aproximada y rasgos visibles\nSEGUNDA FIGURA: quién más sale en la carátula y su sexo, o «nadie más»\nTEMÁTICA QUE SE TIENE QUE NOTAR: la que diga la clasificación y el material (por ejemplo: romance entre dos hombres, romance entre dos mujeres, comedia negra de residencia)\nESCENA: la escena o el símbolo de la carátula, en una frase\nAMBIENTE: lugar, época y luz\nOBJETO CLAVE: un objeto que debe verse, o «ninguno»\nPROHIBIDO EN LA IMAGEN: lo que NO debe salir (sexos cambiados, edades cambiadas, elementos que no son de este libro)\n\nMATERIAL:\n" + material }
+  ], 700, { pedir: "analizar «" + datos.titulo + "» para su carátula" });
+  var camposCar = ["PROTAGONISTA", "SEXO DEL PROTAGONISTA", "EDAD Y ASPECTO", "SEGUNDA FIGURA", "TEMÁTICA QUE SE TIENE QUE NOTAR", "ESCENA", "AMBIENTE", "OBJETO CLAVE", "PROHIBIDO EN LA IMAGEN"];
+  var halladosCar = [];
+  (texto || "").split("\n").forEach(function(ln){
+    var mC = ln.match(/^\s*([A-ZÁÉÍÓÚÑ ]{3,}):\s*(.+)$/);
+    if (mC && camposCar.indexOf(mC[1].trim()) >= 0) halladosCar.push(mC[1].trim() + ": " + mC[2].trim());
+  });
+  return halladosCar.join("\n");
+}
+
+/* ============ Carátulas de los libros de la casa (v73) ====
+   Las fichas de los tres libros traen la portada fuera
+   del código desde la v18 (en «libros-extraidos»). Al
+   pintar sus tarjetas, la app intenta cargarla sola
+   desde el EPUB de esa carpeta y la guarda en una caché
+   del navegador; si la carpeta no está al lado, queda el
+   botón de subirla a mano, guardada en la misma caché. */
+var intentosCaratulaCasa = {};
+function cacheCaratulasCasa(){ try { return JSON.parse(localStorage.getItem("maquina-iris-the80s-caratulas-casa") || "{}"); } catch (e) { return {}; } }
+function guardarCaratulaCasa(archivo, url){ try { var c = cacheCaratulasCasa(); c[archivo] = url; localStorage.setItem("maquina-iris-the80s-caratulas-casa", JSON.stringify(c)); } catch (e) {} }
+function reducirImagenArchivo(file){
+  return new Promise(function(res){
+    var urlObj = URL.createObjectURL(file);
+    var im = new Image();
+    im.onload = function(){
+      try {
+        var escI = Math.min(1, 1000 / Math.max(im.width, im.height));
+        var cv = document.createElement("canvas");
+        cv.width = Math.round(im.width * escI); cv.height = Math.round(im.height * escI);
+        cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+        URL.revokeObjectURL(urlObj);
+        res(cv.toDataURL("image/jpeg", 0.85));
+      } catch (e) { res(""); }
+    };
+    im.onerror = function(){ URL.revokeObjectURL(urlObj); res(""); };
+    im.src = urlObj;
+  });
+}
+async function cargarCaratulaCasa(t){
+  if (!t || t.portada || !t.archivo || intentosCaratulaCasa[t.archivo]) return;
+  intentosCaratulaCasa[t.archivo] = true;
+  var cache = cacheCaratulasCasa();
+  if (cache[t.archivo]){ t.portada = cache[t.archivo]; return; }
+  try {
+    var resp = await fetch("libros-extraidos/" + t.archivo);
+    if (!resp.ok) return;
+    var blobC = await resp.blob();
+    var fileC = new File([blobC], t.archivo, { type: "application/epub+zip" });
+    await leerCapitulosDeArchivo(fileC);
+    var urlC2 = ultimaPortadaEpub; ultimaPortadaEpub = "";
+    if (urlC2){
+      t.portada = urlC2;
+      guardarCaratulaCasa(t.archivo, urlC2);
+      registroAnadir("La carátula de «" + t.titulo + "» se ha cargado sola desde su EPUB de «libros-extraidos».");
+      dibujarTerminados();
+    }
+  } catch (e) { /* sin la carpeta al lado: queda el botón de subirla */ }
+}
+function volverARevisar(l){
+  var m = metricasLibro(l);
+  mostrarModal("↩ Volver a revisar «" + (l.titulo || "Sin título") + "»",
+    "<p>Este libro está dado por terminado. Si lo vuelves a revisar:</p>" +
+    "<p>· Pasa otra vez a «Mis libros en curso».<br>· Se borran las notas de la revisión anterior (ahora: " + (m.notaMedia !== null ? "nota " + (Math.round(m.notaMedia * 100) / 100).toString().replace(".", ",") + "/5" : "sin revisar") + "), para que la revisión nueva lo mida todo desde cero.<br>· El texto NO se toca: ni una palabra.<br>· La cola lo revisará entero en cuanto le toque, o puedes abrirlo y darle tú a «🔁 Revisarlo todo y arreglarlo».</p>",
+    [
+      { texto: "Sí, volver a revisarlo", clase: "btn-dorado", accion: function(){
+        (l.capitulos || []).forEach(function(c){
+          delete c.nota; delete c.olor; delete c.notaCorrector; delete c.correctorDeteccion;
+        });
+        l.estadoLibro = "En curso";
+        guardarEstado();
+        registroAnadir("«" + (l.titulo || "Sin título") + "» vuelve a revisión: pasa a «En curso» y sus notas anteriores quedan borradas; el texto, intacto.");
+        dibujarTerminados();
+        dibujarInicio();
+      } },
+      { texto: "Cancelar", clase: "" }
+    ]);
+}
+function abrirTitulos(){
+  var lista = librosSinTitulo();
+  if (!lista.length){
+    mostrarModal("🏷 Libros sin título", "<p>No hay ningún libro sin título con historia guardada: todos los que tienen biblia, personajes o capítulos ya tienen su nombre.</p>", [{ texto: "Cerrar", clase: "btn-dorado" }]);
+    return;
+  }
+  var html = "<p>Estos libros no tienen título de verdad, pero sí historia: biblia, personajes o capítulos con texto. No son para borrar: son para ponerles nombre. Por cada uno, pide opciones a tu motor o escríbelo tú.</p>";
+  lista.forEach(function(l, idx){
+    html += "<p>📕 <b>" + esc(faseComoTexto(l.titulo).trim() || "Sin título") + "</b> · " + (l.capitulos || []).length + " capítulo(s)<br><span class=\"suave\">De qué va: " + esc(deQueVaDe(l) || "sin resumen guardado") + "</span></p>"
+      + "<p><button type=\"button\" class=\"btn-pequeno\" data-tit-motor=\"" + idx + "\">✨ Dame opciones con el motor</button> "
+      + "<button type=\"button\" class=\"btn-pequeno\" data-tit-mano=\"" + idx + "\">✍ Escribirlo yo</button></p>";
+  });
+  mostrarModal("🏷 Poner título a los libros sin título (" + lista.length + ")", html, [{ texto: "Cerrar", clase: "btn-dorado" }]);
+  var caja = $("modal-caja");
+  if (caja){
+    caja.querySelectorAll("[data-tit-motor]").forEach(function(b){
+      b.addEventListener("click", function(){ pedirTitulosConMotor(lista[Number(b.getAttribute("data-tit-motor"))], b); });
+    });
+    caja.querySelectorAll("[data-tit-mano]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var l = lista[Number(b.getAttribute("data-tit-mano"))];
+        mostrarModal("✍ Escribe el título", "<p>Para el libro que ahora figura como «" + esc(faseComoTexto(l.titulo).trim() || "Sin título") + "»:</p><p>De qué va: " + esc(deQueVaDe(l) || "sin resumen guardado") + "</p><input type=\"text\" id=\"titulo-a-mano\" placeholder=\"El título nuevo\" style=\"width:100%\" />", [
+          { texto: "Poner este título", clase: "btn-dorado", accion: function(){ var inp = $("titulo-a-mano"); ponerTituloLibro(l, inp ? inp.value : ""); } },
+          { texto: "Cancelar", clase: "" }
+        ]);
+        var inp2 = $("titulo-a-mano");
+        if (inp2) inp2.focus();
+      });
+    });
+  }
+}
+$("btn-titulos").addEventListener("click", abrirTitulos);
 $("btn-como-va-inicio").addEventListener("click", abrirComoVa);
-$("bp-como-va").addEventListener("click", abrirComoVa);
 $("modal-x").addEventListener("click", function(){ $("modal-fondo").classList.add("oculto"); });
 $("modal-fondo").addEventListener("click", function(e){ if (e.target === this) this.classList.add("oculto"); });
 document.addEventListener("keydown", function(e){ if (e.key === "Escape") $("modal-fondo").classList.add("oculto"); });
@@ -4567,7 +5343,7 @@ if ("serviceWorker" in navigator){ try { navigator.serviceWorker.register("sw.js
 var giVer = $("guardado-info");
 if (giVer){ giVer.style.cursor = "pointer"; giVer.title = "Toca para ver los datos del archivo de trabajo"; giVer.addEventListener("click", verArchivoTrabajo); }
 $("btn-ir-motor").addEventListener("click", function(){ ir("motor"); });
-$("btn-ir-crear").addEventListener("click", function(){ ir("crear-tipo"); });
+$("btn-ir-crear").addEventListener("click", function(){ guiaIniciar(); });
 $("btn-ir-voz").addEventListener("click", function(){ ir("voz"); });
 $("btn-exportar-todo").addEventListener("click", function(){ exportarTodoZip(); });
 $("btn-descargar-respaldo").addEventListener("click", function(){ descargarRespaldo(); });
@@ -4642,10 +5418,11 @@ function guiaPasos(){
     { clave: "usoTexto", titulo: "¿Qué es el texto que traes?", tipo: "radios", opciones: [
       { valor: "idea", texto: "Una idea de partida" },
       { valor: "continuar", texto: "Un manuscrito a continuar (se guarda como los primeros capítulos)" },
-      { valor: "continuacion", texto: "La continuación de un libro mío" } ] },
+      { valor: "continuacion", texto: "La continuación de un libro mío" },
+      { valor: "saga", texto: "Una saga o trilogía nueva (varios libros): al darle a Siguiente te llevo a su formulario" } ] },
     { clave: "sourceBookId", titulo: "¿De qué libro es la continuación?", tipo: "libro",
       cuando: function(){ return d.usoTexto === "continuacion"; } },
-    { clave: "ideaText", titulo: "Escribe o pega tu texto, tal cual", tipo: "texto-grande" },
+    { clave: "ideaText", titulo: "Escribe o pega tu texto, tal cual — o déjalo vacío: al crear, el programa te genera ideas para elegir", tipo: "texto-grande" },
     { clave: "titleMode", titulo: "¿El título?", tipo: "radios", opciones: [
       { valor: "mio", texto: "Lo escribo yo" },
       { valor: "azar", texto: "Al azar: que lo proponga LM Studio según la historia" } ] },
@@ -4698,7 +5475,7 @@ function guiaPasoValido(p){
     case "radios": return d[p.clave] !== null && d[p.clave] !== undefined;
     case "formato": return !!d.formato;
     case "texto": return !!(d[p.clave] || "").trim();
-    case "texto-grande": return !!(d.ideaText || "").trim() || !!d.ideaVacia;
+    case "texto-grande": return !!(d.ideaText || "").trim() || !!d.ideaVacia || d.usoTexto === "idea";
     case "libro": return d.sourceBookId !== null && d.sourceBookId !== undefined;
     case "checks": return (d[p.clave] && d[p.clave].length > 0) || !!d[p.clave + "Azar"];
     case "numero": return !!d[p.azarClave] || (parseInt(d[p.clave], 10) >= 1);
@@ -4840,6 +5617,18 @@ function guiaPintar(){
 }
 function guiaCrear(){
   var d = guia.datos;
+  if (d.usoTexto === "idea" && !(d.ideaText || "").trim()){
+    /* Campo de ideas vacío (pedido de David): el programa
+       genera las ideas con el género, el subgénero, la
+       temática y el tono ya elegidos en la guía; al elegir
+       una, la creación sigue sola con esa idea. */
+    pedirIdeasEleccion({
+      contexto: "libro", zonaId: null, destinoId: null,
+      generos: d.generos || [], subgeneros: d.subgeneros || [], tematicas: d.tematicas || [], tono: d.tonoSexual || "",
+      alElegir: function(t){ if (guia){ guia.datos.ideaText = t; guiaCrear(); } }
+    });
+    return;
+  }
   var f = {
     titleMode: d.titleMode, title: d.title || "",
     generos: d.generos || [], subgeneros: d.subgeneros || [], tematicas: d.tematicas || [],
@@ -4859,13 +5648,13 @@ function guiaCrear(){
   aplicarFormularioCrear(f);
   $("btn-crear-libro").click();
 }
-$("btn-ir-guia").addEventListener("click", guiaIniciar);
 $("guia-salir").addEventListener("click", function(){ guia = null; ir("inicio"); });
 $("guia-atras").addEventListener("click", function(){ if (guia && guia.paso > 0){ guia.paso--; guiaPintar(); } });
 $("guia-siguiente").addEventListener("click", function(){
   if (!guia) return;
   var pasos = guiaPasos();
   if (!guiaPasoValido(pasos[guia.paso])) return;
+  if (pasos[guia.paso].clave === "usoTexto" && guia.datos.usoTexto === "saga"){ guia = null; abrirSagaCrear("nueva"); return; }
   if (guia.paso >= pasos.length - 1) guiaCrear();
   else { guia.paso++; guiaPintar(); }
 });
@@ -4948,6 +5737,72 @@ function actualizarOrigenes(){
   sel.value = previo;
 }
 /* ---------- Mis plantillas guardadas (en este navegador) ---------- */
+/* Ideas para elegir (v48): con lo marcado en género,
+   subgénero, temática y tono sexual, pide a LM Studio 6 ideas
+   distintas y las enseña en una ventana con un botón por
+   idea; la elegida se pega sola en el hueco indicado. */
+async function pedirIdeasEleccion(cfg){
+  var zona = $(cfg.zonaId);
+  var resumen = "Género: " + (cfg.generos.length ? cfg.generos.join(", ") : "a tu elección")
+    + ". Subgénero: " + (cfg.subgeneros.length ? cfg.subgeneros.join(", ") : "a tu elección")
+    + ". Temática: " + (cfg.tematicas.length ? cfg.tematicas.join(", ") : "a tu elección")
+    + ". Tono sexual: " + (cfg.tono || "sin indicar") + ".";
+  if (zona) aviso(zona, "info", "<p>Pidiendo 6 ideas a tu motor con estos ajustes: " + esc(resumen) + "</p>");
+  registroAnadir("Pidiendo ideas para elegir (" + cfg.contexto + "): " + resumen);
+  var texto = "";
+  try {
+    texto = await chatLM([
+      { role: "system", content: SISTEMA_ESCRITORA },
+      { role: "user", content: "Necesito 6 ideas de novela DIFERENTES entre sí para estos ajustes: " + resumen
+        + (cfg.contexto === "saga" ? " Cada idea tiene que servir como motor de una SAGA de varios libros: un conflicto o un mundo que aguante varias entregas." : "")
+        + " Cada idea en 2-4 frases: protagonista concreto, un conflicto que duele (una elección entre dos pérdidas) y un escenario o giro que la distinga de las demás. Nada de tópicos vacíos ni de ideas intercambiables."
+        + " Formato EXACTO: solo las ideas, una tras otra, empezando cada una con «IDEA 1:», «IDEA 2:» y así hasta «IDEA 6:». Sin introducción, sin cierre y sin títulos." }
+    ], 1600, { pedir: "6 ideas para elegir (" + cfg.contexto + ")" });
+  } catch (e) {
+    if (zona) aviso(zona, "mal", "<p>No han llegado las ideas: " + esc(e && e.message ? e.message : String(e)) + "</p>");
+    return;
+  }
+  var partes = String(texto).split(/IDEA\s+\d+\s*[:\.\-]\s*/i).map(function(t){ return t.trim(); }).filter(function(t){ return t.length > 25; });
+  var ideas = partes.length >= 2 ? partes.slice(0, 6) : [];
+  var html = "";
+  var botones = [];
+  if (ideas.length){
+    html = ideas.map(function(t, i){ return "<p><b>Idea " + (i + 1) + ".</b> " + esc(t) + "</p>"; }).join("");
+    ideas.forEach(function(t, i){
+      botones.push({ texto: "Elegir la " + (i + 1), clase: i === 0 ? "btn-dorado" : "", accion: function(){
+        if (cfg.alElegir){ registroAnadir("Idea " + (i + 1) + " elegida."); cfg.alElegir(t); return; }
+        var destino = $(cfg.destinoId);
+        if (destino){ destino.value = t; destino.dispatchEvent(new Event("input")); }
+        registroAnadir("Idea " + (i + 1) + " elegida para " + (cfg.contexto === "saga" ? "el tema de la saga" : "la idea del libro") + ".");
+        if (zona) aviso(zona, "ok", "<p><b>Idea " + (i + 1) + " pegada en el hueco.</b> Puedes retocarla antes de crear.</p>");
+      } });
+    });
+  } else {
+    html = "<p>El motor no ha devuelto las ideas en el formato pedido. Esto es lo que ha llegado, por si te sirve tal cual:</p><p>" + esc(String(texto).slice(0, 1500)) + "</p>";
+    botones.push({ texto: "Usar todo el texto", clase: "btn-dorado", accion: function(){
+      if (cfg.alElegir){ cfg.alElegir(String(texto).trim()); return; }
+      var destino = $(cfg.destinoId);
+      if (destino){ destino.value = String(texto).trim(); destino.dispatchEvent(new Event("input")); }
+    } });
+  }
+  botones.push({ texto: "🔁 Pedir otras 6", clase: "", accion: function(){ pedirIdeasEleccion(cfg); } });
+  botones.push({ texto: "Cancelar", clase: "" });
+  mostrarModal("💡 Ideas para elegir · " + resumen, html, botones);
+}
+$("btn-ideas-libro").addEventListener("click", function(){
+  pedirIdeasEleccion({
+    contexto: "libro", zonaId: "mensaje-ideas-libro", destinoId: "nueva-idea",
+    generos: checksMarcados("checks-genero"), subgeneros: checksMarcados("checks-subgenero"),
+    tematicas: checksMarcados("checks-tematica"), tono: radioValor("tono-sexual")
+  });
+});
+$("btn-ideas-saga").addEventListener("click", function(){
+  pedirIdeasEleccion({
+    contexto: "saga", zonaId: "mensaje-saga-motor", destinoId: "saga-motor",
+    generos: checksMarcados("saga-checks-genero"), subgeneros: checksMarcados("saga-checks-subgenero"),
+    tematicas: checksMarcados("saga-checks-tematica"), tono: radioValor("saga-tono-sexual")
+  });
+});
 function leerFormularioCrear(){
   return {
     titleMode: radioValor("titulo-modo") || "mio",
@@ -5149,6 +6004,7 @@ $("btn-crear-libro").addEventListener("click", function(){
     biblia: uso === "continuacion" && origen ? (origen.biblia || "") : "",
     escaleta: "",
     dialogo: "", estilo: "",
+    capsObjetivo: nCaps,
     capitulos: caps,
     portada: "",
     creado: hoy()
@@ -6165,7 +7021,9 @@ function extraerTituloYTexto(respuesta){
 var CANDADO_FASES = {
   personajes: { nombre: "los personajes", aviso: "Faltan los personajes: no escribo hasta que existan." },
   biblia: { nombre: "la biblia", aviso: "Falta la biblia: no escribo hasta que exista." },
-  escaleta: { nombre: "la escaleta", aviso: "Falta la escaleta: no escribo hasta que exista." }
+  escaleta: { nombre: "la escaleta", aviso: "Falta la escaleta: no escribo hasta que exista." },
+  dialogo: { nombre: "el diálogo", aviso: "" },
+  estilo: { nombre: "el estilo", aviso: "" }
 };
 /* La primera fase que falta, en el orden fijo personajes → biblia
    → escaleta; null si el libro las tiene las tres guardadas. */
@@ -6771,6 +7629,16 @@ $("btn-revisar").addEventListener("click", async function(){
     else aviso($("rev-avisos"), "mal", "<p>No hay ningún capítulo escrito que revisar.</p>");
     return;
   }
+  /* Contexto para la revisión (v72): si al libro le
+     falta biblia, personajes o escaleta y ya tiene
+     capítulos, ese contexto se reconstruye desde su
+     propio texto antes de medir el primer capítulo. */
+  if (conTexto.length && contextoQueFalta(libro).length && !contextoIntentadoSesion[libro.id]){
+    contextoIntentadoSesion[libro.id] = true;
+    $("rev-estado").textContent = "A este libro le falta contexto (biblia, personajes o escaleta): lo reconstruyo desde sus capítulos antes de revisar…";
+    try { await reconstruirContextoDesdeCapitulos(libro); }
+    catch (eCtx2) { registroAnadir("«" + (libro.titulo || "Sin título") + "»: no he podido reconstruir su contexto (" + (eCtx2 && eCtx2.message ? eCtx2.message : "error") + "); la revisión sigue sin él."); }
+  }
   var btn = this;
   btn.disabled = true;
   window.__parar = false;
@@ -7013,6 +7881,8 @@ function libroAJson(libro){
   return {
     titulo: libro.titulo || "",
     estadoLibro: libro.estadoLibro || "En curso",
+    capsObjetivo: (typeof libro.capsObjetivo === "number" ? libro.capsObjetivo : null),
+    numCaps: (typeof libro.capsObjetivo === "number" ? libro.capsObjetivo : null),
     autor: libro.autor || "",
     formato: libro.formato || "novela",
     genero: (libro.generos || []).join(", "),
@@ -7121,18 +7991,23 @@ function jsonALibro(obj){
     subgeneros: partirLista(obj.subgeneros || obj.subgenero),
     tematicas: partirLista(obj.tematicas || obj.tematica),
     tonos: partirLista(obj.tonos || obj.tono),
-    personajes: obj.personajes || obj.characters || "",
-    biblia: obj.biblia || obj.canon || "",
-    escaleta: obj.escaleta || obj.outline || "",
+    personajes: faseComoTexto(obj.personajes || obj.characters || (obj.bible && obj.bible.personajes) || ""),
+    biblia: faseComoTexto(obj.biblia || obj.bible || obj.canon || ""),
+    escaleta: faseComoTexto(obj.escaleta || obj.escaletas || obj.outline || ""),
     capitulos: caps,
     estadoLibro: (obj.estadoLibro === "Listo para KDP" || obj.estadoLibro === "Publicado") ? obj.estadoLibro : "En curso",
-    portada: (typeof obj.portada === "string" && obj.portada.indexOf("data:image") === 0) ? obj.portada : "",
+    portada: (typeof obj.portada === "string" && obj.portada.indexOf("data:image") === 0) ? obj.portada : ((typeof obj.caratulaDataUrl === "string" && obj.caratulaDataUrl.indexOf("data:image") === 0) ? obj.caratulaDataUrl : ""),
+    capsObjetivo: (typeof obj.capsObjetivo === "number" && obj.capsObjetivo > 0) ? Math.min(300, obj.capsObjetivo) : ((typeof obj.numCaps === "number" && obj.numCaps > 0) ? Math.min(300, obj.numCaps) : null),
     creado: hoy()
   };
 }
 function extraerLibrosDeJson(datos){
   var lista = [];
   function mete(o){ var l = jsonALibro(o); if (l) lista.push(l); }
+  /* Los respaldos de la propia Máquina guardan los libros
+     dentro de «estado»: hay que desenvolverlos o el
+     importador no encuentra ningún libro (v55). */
+  if (datos && datos.estado && (Array.isArray(datos.estado.libros) || Array.isArray(datos.estado.books))) datos = datos.estado;
   if (Array.isArray(datos)) datos.forEach(mete);
   else if (datos && Array.isArray(datos.libros)) datos.libros.forEach(mete);
   else if (datos && Array.isArray(datos.books)) datos.books.forEach(mete);
@@ -7344,7 +8219,7 @@ async function procesarImportacionArchivo(file, zona){
       var aImportar = [];
       clasificados.forEach(function(c){
         if (c.yaExiste && modo !== "todos") return;
-        if (c.yaExiste) c.libro.titulo = (c.libro.titulo || "Sin título") + " (copia importada)";
+        /* v67: los repetidos entran con su título limpio, sin «(copia importada)»: David no quiere verlo en ningún libro, y el botón de duplicados los agrupa por el título. */
         c.libro.estadoLibro = c.clase.estadoFinal;
         aImportar.push(c.libro);
       });
@@ -7358,7 +8233,7 @@ async function procesarImportacionArchivo(file, zona){
       } else aviso(zona, "info", "<p>No se ha importado nada.</p>");
     };
     var filasInv = clasificados.map(function(c){
-      var etq = c.clase.terminado ? ("★ Terminado" + (c.clase.sinRevisar ? " (sin revisar)" : "")) : "En curso";
+      var etq = (c.clase.estadoFinal === "Listo para KDP" || c.clase.estadoFinal === "Publicado") ? "★ Terminado" : (c.clase.terminado ? "Completo, sin revisar: va a «En curso»" : "En curso");
       return "• «" + esc(c.libro.titulo || "Sin título") + "» → <b>" + etq + "</b>" + (c.yaExiste ? " · ya existe en esta copia" : "");
     }).join("<br>");
     if (hayRepetidos){
@@ -7408,6 +8283,7 @@ function construirPromptCaratula(datos){
     ""
   ];
   if (datos.genero || datos.tono) lineas.push("GÉNERO Y TONO: " + [datos.genero, datos.tono].filter(Boolean).join(" · ") + ". El estilo visual, la paleta y la atmósfera deben acordar con ese género y ese tono.", "");
+  if (datos.exacto) lineas.push("DATOS EXACTOS DE ESTE LIBRO, ANALIZADOS DE SU GÉNERO, SU SUBGÉNERO, SU TEMÁTICA, SU BIBLIA, SU ESCALETA Y SUS PERSONAJES (son órdenes para la imagen, no sugerencias):", datos.exacto, "Si el protagonista es un hombre, en la imagen sale UN HOMBRE; si es una mujer, UNA MUJER. Respeta el sexo, la edad, el aspecto y la temática indicados, y obedece al pie de la letra la línea de PROHIBIDO.", "");
   if (datos.escena) lineas.push("ESCENA: " + datos.escena, "");
   lineas.push("Una sola escena o composición simbólica potente que represente el libro de un vistazo, sin destripar secretos del final ni mostrar el desenlace. Acabado profesional de portada editorial, contraste suficiente para que el título y la firma se lean sobre la imagen.");
   return lineas.join("\n");
@@ -7417,6 +8293,7 @@ function promptDeLibro(libro){
     titulo: libro.titulo || "Sin título",
     genero: (libro.generos || []).concat(libro.subgeneros || []).join(", "),
     tono: libro.tonoSexual || "",
+    exacto: libro.caratulaExacta || "",
     escena: extracto(libro.idea, 500) + (libro.personajes ? " Personajes: " + extracto(libro.personajes, 600) : "")
   });
 }
@@ -7430,13 +8307,56 @@ function construirSinopsis(datos){
   return partes.join("\n\n");
 }
 function sinopsisDeLibro(libro){
-  var primeraFrase = extracto(libro.idea, 320);
-  return construirSinopsis({
-    titulo: libro.titulo || "Sin título",
-    genero: (libro.generos || []).concat(libro.subgeneros || []).join(", ") || "ficción",
-    gancho: primeraFrase,
-    premisa: "Lo que sigue nace de esa premisa y crece capítulo a capítulo, con los personajes ya presentados y más de un giro por el camino. Sin destripar nada: el final, como debe ser, se descubre leyendo."
-  });
+  /* La sinopsis sale del material de verdad del libro
+     (v65), en este orden: su sinopsis guardada, la que
+     trae la biblia, la idea, o el arranque del primer
+     capítulo con texto. Nada de frases de plantilla: eso
+     era lo que salía fatal. */
+  var base = faseComoTexto(libro.sinopsis).trim();
+  if (!base){
+    var bib = faseComoTexto(libro.biblia);
+    var m = bib.match(/sinopsis\s*[:\-]\s*([\s\S]{40,1500})/i);
+    if (m) base = m[1].split(/\n\s*(personajes|mundo|formato|g[eé]nero|subg[eé]nero|braindump|tono|pov|estructura|escaleta)\s*[:\-]/i)[0].trim();
+  }
+  if (!base) base = faseComoTexto(libro.idea).trim();
+  if (!base){
+    var caps = libro.capitulos || [];
+    for (var i = 0; i < caps.length && !base; i++){
+      var t = (caps[i].texto || "").trim();
+      if (t.length > 200) base = t.slice(0, 700);
+    }
+  }
+  base = base.replace(/[ \t]{2,}/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+  if (base.length > 950){
+    var corte = base.lastIndexOf(".", 950);
+    base = base.slice(0, corte > 300 ? corte + 1 : 950).trim();
+  }
+  if (!base) base = "Este libro aún no tiene sinopsis guardada: escríbela a mano o prepárala con el botón «✨ Escribirla con el motor», que la escribe desde la biblia y el primer capítulo.";
+  return base;
+}
+async function sinopsisConMotor(libro){
+  /* La sinopsis comercial la escribe el motor desde el
+     material real (v65): biblia, personajes y el arranque
+     del primer capítulo, con las frases vacías prohibidas
+     por escrito en el propio encargo. */
+  var material = "";
+  var sin = faseComoTexto(libro.sinopsis).trim();
+  if (sin) material += "SINOPSIS GUARDADA:\n" + sin;
+  var bib = faseComoTexto(libro.biblia).trim();
+  if (bib) material += (material ? "\n\n" : "") + "BIBLIA DEL LIBRO:\n" + bib.slice(0, 3500);
+  var pers = faseComoTexto(libro.personajes).trim();
+  if (pers) material += "\n\nPERSONAJES:\n" + pers.slice(0, 1200);
+  var caps = libro.capitulos || [];
+  for (var i = 0; i < caps.length; i++){
+    var t = (caps[i].texto || "").trim();
+    if (t.length > 200){ material += "\n\nARRANQUE DEL PRIMER CAPÍTULO:\n" + t.slice(0, 1800); break; }
+  }
+  if (!material.trim()) throw new Error("el libro no tiene material guardado del que escribirla");
+  var texto = await chatLM([
+    { role: "system", content: SISTEMA_ESCRITORA },
+    { role: "user", content: "Escribe la sinopsis comercial de esta novela para su ficha de Amazon. Título: «" + (libro.titulo || "Sin título") + "». Género: " + ((libro.generos || []).concat(libro.subgeneros || []).join(", ") || "ficción") + ".\n\nReglas, todas obligatorias:\n- Entre 130 y 190 palabras, en 2 o 3 párrafos cortos.\n- La primera frase es un gancho concreto de ESTA historia: un personaje, un lugar o un conflicto con nombre. Nunca una frase que valga para cualquier libro.\n- Cuenta la premisa y el conflicto central con los nombres y los datos del material. Presente de indicativo, voz activa.\n- No destripes el final ni los secretos: cierra con una pregunta abierta o una tensión sin resolver.\n- Prohibidas las frases vacías: nada de «una historia que te atrapará», «giros inesperados», «nada es lo que parece», «se descubre leyendo» ni «crece capítulo a capítulo».\n- Devuelve SOLO la sinopsis, sin título, sin comillas y sin comentarios.\n\nMATERIAL DEL LIBRO:\n" + material }
+  ], 700, { pedir: "la sinopsis de «" + (libro.titulo || "Sin título") + "»" });
+  return (texto || "").trim();
 }
 async function copiarTexto(texto, boton){
   try {
@@ -7448,11 +8368,31 @@ async function copiarTexto(texto, boton){
     return false;
   }
 }
-$("btn-preparar-caratula").addEventListener("click", function(){
+$("btn-preparar-caratula").addEventListener("click", async function(){
   var libro = libroActual(); if (!libro) return;
+  var btnPC = $("btn-preparar-caratula");
+  if (!libro.caratulaExacta){
+    var antesPC = btnPC.textContent;
+    btnPC.disabled = true; btnPC.textContent = "Analizando el libro…";
+    try { var xPC = await analizarCaratulaDeLibro(datosCaratulaDeLibro(libro)); if (xPC) libro.caratulaExacta = xPC; }
+    catch (ePC) { registroAnadir("Análisis para la carátula: no ha salido (" + (ePC && ePC.message ? ePC.message : ePC) + ")."); }
+    btnPC.disabled = false; btnPC.textContent = antesPC;
+  }
   libro.coverPrompt = promptDeLibro(libro);
   guardarEstado();
   $("prompt-caratula").value = libro.coverPrompt;
+});
+$("btn-analizar-caratula").addEventListener("click", async function(){
+  var libro = libroActual(); if (!libro) return;
+  var btnAn = $("btn-analizar-caratula");
+  var antesAn = btnAn.textContent;
+  btnAn.disabled = true; btnAn.textContent = "Analizando el libro…";
+  try {
+    var xAn = await analizarCaratulaDeLibro(datosCaratulaDeLibro(libro));
+    if (xAn){ libro.caratulaExacta = xAn; libro.coverPrompt = promptDeLibro(libro); guardarEstado(); $("prompt-caratula").value = libro.coverPrompt; registroAnadir("«" + (libro.titulo || "Sin título") + "» analizado para su carátula: el prompt ya lleva sus datos exactos."); }
+    else registroAnadir("El análisis de «" + (libro.titulo || "Sin título") + "» no ha devuelto datos: el prompt se queda como estaba.");
+  } catch (eAn2) { registroAnadir("Análisis para la carátula: no ha salido (" + (eAn2 && eAn2.message ? eAn2.message : eAn2) + ")."); }
+  btnAn.disabled = false; btnAn.textContent = antesAn;
 });
 $("btn-copiar-caratula").addEventListener("click", function(){
   var libro = libroActual(); if (!libro) return;
@@ -7577,7 +8517,9 @@ function textoDeXhtml(xhtml){
     .replace(/\n{3,}/g, "\n\n");
   return t.trim();
 }
+var ultimaPortadaEpub = "";
 async function leerCapitulosDeArchivo(file){
+  ultimaPortadaEpub = "";
   if (/\.epub$/i.test(file.name)){
     var entradas = await zipLeer(file);
     var porNombre = {};
@@ -7609,6 +8551,51 @@ async function leerCapitulosDeArchivo(file){
         if (href && /\.x?html?$/i.test(href)) orden.push(base + decodeURIComponent(href));
       }
     }
+    /* v67: la carátula que el EPUB ya trae, cargada: la
+       que el OPF marca como cover (meta cover o
+       cover-image); si no, una imagen llamada
+       portada/cover; si no, la imagen más grande del
+       archivo. Reducida como las subidas a mano. Si algo
+       falla, la importación sigue igual, sin carátula. */
+    try {
+      var opfTxt = (typeof opf === "string") ? opf : "";
+      var hrefCover = "";
+      var mCover = opfTxt.match(/<meta[^>]*name="cover"[^>]*content="([^"]+)"/i) || opfTxt.match(/<meta[^>]*content="([^"]+)"[^>]*name="cover"/i);
+      if (mCover && items[mCover[1]]) hrefCover = items[mCover[1]];
+      if (!hrefCover){
+        var mProp = opfTxt.match(/<item[^>]*properties="[^"]*cover-image[^"]*"[^>]*>/i);
+        if (mProp){ var hProp = mProp[0].match(/href="([^"]+)"/i); if (hProp) hrefCover = hProp[1]; }
+      }
+      var eCover = null;
+      if (hrefCover) eCover = porNombre[base + decodeURIComponent(hrefCover)] || null;
+      if (!eCover) eCover = entradas.find(function(e){ return /\.(jpe?g|png)$/i.test(e.nombre) && /(portada|cover)/i.test(e.nombre); }) || null;
+      if (!eCover){
+        var imgsCov = entradas.filter(function(e){ return /\.(jpe?g|png)$/i.test(e.nombre); });
+        imgsCov.sort(function(a, b){ return (b.datos.length || 0) - (a.datos.length || 0); });
+        if (imgsCov.length && imgsCov[0].datos.length > 8000) eCover = imgsCov[0];
+      }
+      if (eCover){
+        var tipoImg = /\.png$/i.test(eCover.nombre) ? "image/png" : "image/jpeg";
+        var urlImg = await new Promise(function(res){ var fr = new FileReader(); fr.onload = function(){ res(fr.result); }; fr.onerror = function(){ res(""); }; fr.readAsDataURL(new Blob([eCover.datos], { type: tipoImg })); });
+        if (urlImg){
+          ultimaPortadaEpub = await new Promise(function(res){
+            var im = new Image();
+            im.onload = function(){
+              try {
+                var escCov = Math.min(1, 1000 / im.width);
+                var cvCov = document.createElement("canvas");
+                cvCov.width = Math.round(im.width * escCov);
+                cvCov.height = Math.round(im.height * escCov);
+                cvCov.getContext("2d").drawImage(im, 0, 0, cvCov.width, cvCov.height);
+                res(cvCov.toDataURL("image/jpeg", 0.85));
+              } catch (e2) { res(urlImg); }
+            };
+            im.onerror = function(){ res(urlImg); };
+            im.src = urlImg;
+          });
+        }
+      }
+    } catch (eCoverErr) { ultimaPortadaEpub = ""; }
     if (!orden.length) orden = entradas.filter(function(e){ return /\.x?html?$/i.test(e.nombre); }).map(function(e){ return e.nombre; });
     var caps = [];
     orden.forEach(function(nombre){
@@ -7632,6 +8619,7 @@ async function leerCapitulosDeArchivo(file){
 $("btn-ir-subir").addEventListener("click", function(){ ir("subir"); });
 $("btn-elegir-subir").addEventListener("click", function(){ $("archivo-subir").click(); });
 function crearLibroSubido(titulo, caps, avisoZona){
+  var portadaTraida = ultimaPortadaEpub; ultimaPortadaEpub = "";
   if (!caps.length || !caps.some(function(c){ return palabras(c.texto) > 0; })){
     aviso(avisoZona, "mal", "<p>En ese archivo no se ha encontrado texto de capítulos que se pueda revisar.</p>");
     return;
@@ -7645,7 +8633,7 @@ function crearLibroSubido(titulo, caps, avisoZona){
     generos: [], subgeneros: [], tematicas: [], tonoSexual: "",
     personajes: "", biblia: "", escaleta: "", dialogo: "", estilo: "",
     capitulos: caps.map(function(c){ return normalizarLibro({ capitulos: [c] }).capitulos[0]; }),
-    portada: "", creado: hoy()
+    portada: portadaTraida || "", creado: hoy()
   });
   estado.libros.unshift(libro);
   guardarEstado();
@@ -7957,12 +8945,46 @@ function bloquePackCaratula(contenedor, datos, promptInicial, sinopsisInicial){
   var btns = div.querySelectorAll("button");
   tas[0].value = promptInicial || "";
   tas[1].value = sinopsisInicial || "";
-  btns[0].addEventListener("click", function(){ tas[0].value = construirPromptCaratula(datos); });
+  btns[0].addEventListener("click", async function(){
+    if (datos.analizarCaratula && !datos.exacto){
+      var b0 = btns[0]; var antesB0 = b0.textContent;
+      b0.disabled = true; b0.textContent = "Analizando el libro…";
+      try { datos.exacto = await datos.analizarCaratula(); } catch (eAn) { registroAnadir("Análisis para la carátula: no ha salido (" + (eAn && eAn.message ? eAn.message : eAn) + ")."); }
+      b0.disabled = false; b0.textContent = antesB0;
+    }
+    tas[0].value = construirPromptCaratula(datos);
+  });
   btns[1].addEventListener("click", function(){ if (!tas[0].value.trim()) btns[0].click(); copiarTexto(tas[0].value, btns[1]); });
   btns[2].addEventListener("click", function(){
-    tas[1].value = construirSinopsis({ genero: datos.genero, gancho: datos.escena, premisa: "Lo que sigue nace de esa premisa y crece capítulo a capítulo, con más de un giro por el camino. Sin destripar nada: el final, como debe ser, se descubre leyendo." });
+    tas[1].value = datos.libro ? sinopsisDeLibro(datos.libro) : (sinopsisInicial || tas[1].value);
   });
   btns[3].addEventListener("click", function(){ if (!tas[1].value.trim()) btns[2].click(); copiarTexto(tas[1].value, btns[3]); });
+  if (datos.libro){
+    var filaMotor = document.createElement("div");
+    filaMotor.className = "fila";
+    filaMotor.style.marginTop = "8px";
+    var bMotor = document.createElement("button");
+    bMotor.type = "button";
+    bMotor.className = "btn-pequeno";
+    bMotor.textContent = "✨ Escribirla con el motor (desde la biblia y el capítulo 1)";
+    bMotor.addEventListener("click", async function(){
+      var antes = bMotor.textContent;
+      bMotor.disabled = true;
+      bMotor.textContent = "Escribiendo la sinopsis…";
+      try {
+        var texto = await sinopsisConMotor(datos.libro);
+        if (texto){ tas[1].value = texto; registroAnadir("Sinopsis escrita con el motor para «" + (datos.libro.titulo || "Sin título") + "»."); }
+        bMotor.textContent = antes;
+        bMotor.disabled = false;
+      } catch (e) {
+        registroAnadir("Sinopsis con el motor: no ha salido (" + (e && e.message ? e.message : e) + ").");
+        bMotor.textContent = "No ha salido: toca para reintentarlo";
+        setTimeout(function(){ bMotor.textContent = antes; bMotor.disabled = false; }, 2500);
+      }
+    });
+    filaMotor.appendChild(bMotor);
+    div.appendChild(filaMotor);
+  }
   contenedor.appendChild(div);
   return div;
 }
@@ -7972,11 +8994,15 @@ function dibujarTerminados(){
   TERMINADOS.forEach(function(t){
     var div = document.createElement("div");
     div.className = "tarjeta";
+    cargarCaratulaCasa(t);
     div.innerHTML =
+      '<div class="cabecera-libro">' +
       (t.portada ? '<img class="portada-mini" src="' + t.portada + '" alt="Portada de «' + esc(t.titulo) + '»" />' : "") +
+      '<div class="cabecera-datos">' +
       '<p class="titulo-libro">' + esc(t.titulo) + "</p>" +
       '<span class="etiqueta">' + esc(t.version) + '</span><span class="etiqueta">' + esc(t.nota) + "</span>" +
       "<p>" + esc(t.amazon) + "</p>" +
+      '</div></div>' +
       (t.epub ? "" : '<p class="ayuda">📦 v18: este libro ya no viene dentro del código (pesaba demasiado y la app arrancaba lenta). Su EPUB y su portada están extraídos en la carpeta «libros-extraidos», junto a este index. Para volver a tenerlo aquí, impórtalo desde el archivo «' + esc(t.archivo || "") + '» con el botón de abajo.</p>');
     var fila = document.createElement("div");
     fila.className = "fila";
@@ -8023,9 +9049,24 @@ function dibujarTerminados(){
       }
     });
     fila.appendChild(bImp);
+    if (!t.portada){
+      var bSubCar = document.createElement("button");
+      bSubCar.textContent = "⬆ Subir la carátula";
+      bSubCar.addEventListener("click", function(){
+        var inpC = document.createElement("input");
+        inpC.type = "file"; inpC.accept = "image/*";
+        inpC.addEventListener("change", async function(){
+          var fC = inpC.files && inpC.files[0]; if (!fC) return;
+          var urlC = await reducirImagenArchivo(fC);
+          if (urlC){ t.portada = urlC; guardarCaratulaCasa(t.archivo, urlC); dibujarTerminados(); }
+        });
+        inpC.click();
+      });
+      fila.appendChild(bSubCar);
+    }
     div.appendChild(fila);
-    bloquePackCaratula(div, { titulo: t.titulo, genero: t.genero, tono: t.tono, escena: t.escena },
-      construirPromptCaratula({ titulo: t.titulo, genero: t.genero, tono: t.tono, escena: t.escena }), t.sinopsis);
+    bloquePackCaratula(div, { titulo: t.titulo, genero: t.genero, tono: t.tono, escena: t.escena, exacto: t.caratulaExacta || "", analizarCaratula: function(){ return analizarCaratulaDeLibro({ titulo: t.titulo, clasificacion: "Género: " + (t.genero || "") + " · Tono: " + (t.tono || ""), sinopsis: t.sinopsis || "", biblia: "", escaleta: "", personajes: "", arranque: "", escena: t.escena || "" }).then(function(x){ if (x) t.caratulaExacta = x; return x; }); } },
+      construirPromptCaratula({ titulo: t.titulo, genero: t.genero, tono: t.tono, escena: t.escena, exacto: t.caratulaExacta || "" }), t.sinopsis);
     zona.appendChild(div);
   });
   var zonaP = $("lista-terminados-propios");
@@ -8036,13 +9077,17 @@ function dibujarTerminados(){
     var m = metricasLibro(l);
     var div = document.createElement("div");
     div.className = "tarjeta";
-    div.innerHTML = (l.portada ? '<img class="portada-mini" src="' + l.portada + '" alt="Portada de «' + esc(l.titulo || "Sin título") + '»" />' : '<p class="suave">Sin carátula todavía: prepárala con el pack de abajo y súbela en la ficha del libro.</p>') +
+    div.innerHTML = (l.portada ? "" : '<p class="suave">Sin carátula todavía: prepárala con el pack de abajo y súbela aquí mismo, con el botón «⬆ Subir la carátula generada».</p>') +
+      '<div class="cabecera-libro">' +
+      (l.portada ? '<img class="portada-mini" src="' + l.portada + '" alt="Portada de «' + esc(l.titulo || "Sin título") + '»" />' : "") +
+      '<div class="cabecera-datos">' +
       '<p class="titulo-libro">' + esc(l.titulo || "Sin título") + "</p>" +
       '<span class="etiqueta">' + esc(l.estadoLibro) + '</span>' +
       (m.notaMedia === null ? '<span class="etiqueta">sin revisar</span>' : "") +
       (m.notaMedia !== null ? '<span class="etiqueta">Nota ' + (Math.round(m.notaMedia * 100) / 100).toString().replace(".", ",") + "/5</span>" : "") +
       (m.notaCMedia !== null && m.notaCMedia !== undefined ? '<span class="etiqueta">Corrector ' + (Math.round(m.notaCMedia * 100) / 100).toString().replace(".", ",") + "/5</span>" : "") +
       (m.olorMedio !== null ? '<span class="etiqueta">Olor ' + Math.round(m.olorMedio) + "/100</span>" : "") +
+      '</div></div>' +
       '<div class="hueco"></div>';
     var fila = document.createElement("div");
     fila.className = "fila";
@@ -8067,9 +9112,50 @@ function dibujarTerminados(){
     bA.textContent = "Abrir el libro";
     bA.addEventListener("click", function(){ window.__libroId = l.id; dibujarLibro(); ir("libro"); });
     fila.appendChild(bA);
+    var bR = document.createElement("button");
+    bR.type = "button";
+    bR.textContent = "↩ Volver a revisar";
+    bR.addEventListener("click", function(){ volverARevisar(l); });
+    fila.appendChild(bR);
     fila.appendChild(botonExportarSacar(l, function(){ dibujarTerminados(); dibujarInicio(); }));
     div.appendChild(fila);
-    bloquePackCaratula(div, { titulo: l.titulo || "Sin título", genero: (l.generos || []).concat(l.subgeneros || []).join(", "), tono: l.tonoSexual || "", escena: extracto(l.idea, 500) },
+    if (!l.portada){
+      var bP = document.createElement("button");
+      bP.type = "button";
+      bP.className = "btn-pequeno";
+      bP.textContent = "⬆ Subir la carátula generada";
+      bP.addEventListener("click", function(){ portadaTermLibroId = l.id; $("archivo-portada-term").click(); });
+      div.appendChild(bP);
+    } else {
+      /* Con carátula ya subida (v66): cambiarla o quitarla
+         desde la misma tarjeta, sin ir a la ficha. */
+      var filaPortada = document.createElement("div");
+      filaPortada.className = "fila";
+      var bCambiar = document.createElement("button");
+      bCambiar.type = "button";
+      bCambiar.className = "btn-pequeno";
+      bCambiar.textContent = "🔄 Cambiar la carátula";
+      bCambiar.addEventListener("click", function(){ portadaTermLibroId = l.id; $("archivo-portada-term").click(); });
+      var bQuitar = document.createElement("button");
+      bQuitar.type = "button";
+      bQuitar.className = "btn-pequeno";
+      bQuitar.textContent = "🗑 Quitar la carátula";
+      bQuitar.addEventListener("click", function(){
+        mostrarModal("¿Quitar la carátula?", "<p>Se quita la carátula guardada de «" + esc(l.titulo || "Sin título") + "». El libro se queda sin carátula hasta que subas otra; el texto no se toca.</p>", [
+          { texto: "Sí, quitarla", clase: "btn-dorado", accion: function(){
+            l.portada = "";
+            guardarEstado();
+            registroAnadir("Carátula quitada de «" + (l.titulo || "Sin título") + "» desde la pantalla de terminados.");
+            dibujarTerminados();
+          } },
+          { texto: "Cancelar", clase: "" }
+        ]);
+      });
+      filaPortada.appendChild(bCambiar);
+      filaPortada.appendChild(bQuitar);
+      div.appendChild(filaPortada);
+    }
+    bloquePackCaratula(div, { titulo: l.titulo || "Sin título", genero: (l.generos || []).concat(l.subgeneros || []).join(", "), tono: l.tonoSexual || "", escena: extracto(l.idea, 500), libro: l, exacto: l.caratulaExacta || "", analizarCaratula: function(){ return analizarCaratulaDeLibro(datosCaratulaDeLibro(l)).then(function(x){ if (x){ l.caratulaExacta = x; guardarEstado(); } return x; }); } },
       l.coverPrompt || promptDeLibro(l), l.sinopsis || sinopsisDeLibro(l));
     div.appendChild(botonEliminarLibro(l, function(){ dibujarTerminados(); dibujarInicio(); }));
     zonaP.appendChild(div);
@@ -8077,6 +9163,35 @@ function dibujarTerminados(){
   (estado.terminadosExportados || []).forEach(function(rec){ zonaP.appendChild(tarjetaFichaExportada(rec)); });
 }
 $("btn-ir-terminados").addEventListener("click", function(){ dibujarTerminados(); ir("terminados"); });
+/* Subir la carátula desde la propia tarjeta del terminado
+   (v64): la misma reducción que la subida de la ficha
+   (máx. 1000px, JPEG), guardada en ese libro. */
+var portadaTermLibroId = null;
+$("archivo-portada-term").addEventListener("change", function(){
+  var file = this.files && this.files[0];
+  this.value = "";
+  var libro = estado.libros.find(function(x){ return x.id === portadaTermLibroId; });
+  portadaTermLibroId = null;
+  if (!file || !libro) return;
+  var lector = new FileReader();
+  lector.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var maxAncho = 1000;
+      var escala = Math.min(1, maxAncho / img.width);
+      var cv = document.createElement("canvas");
+      cv.width = Math.round(img.width * escala);
+      cv.height = Math.round(img.height * escala);
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      libro.portada = cv.toDataURL("image/jpeg", 0.85);
+      guardarEstado();
+      registroAnadir("Carátula subida a «" + (libro.titulo || "Sin título") + "» desde la pantalla de terminados.");
+      dibujarTerminados();
+    };
+    img.src = lector.result;
+  };
+  lector.readAsDataURL(file);
+});
 
 
 /* ================= Pack KDP del libro terminado =================
@@ -9191,8 +10306,36 @@ function fraseFaltaCandado(libro){
   var nombre = (typeof CANDADO_FASES !== "undefined" && CANDADO_FASES[falta]) ? CANDADO_FASES[falta].nombre : falta;
   return "falta " + nombre;
 }
+/* El plan de capítulos de un libro (v56): cuántos debería
+   tener. Sale del número guardado al crearlo o importarlo
+   (capsObjetivo; en la otra Novela IA se llamaba numCaps) o,
+   si no hay número, del último «Capítulo N» que enumere la
+   escaleta. Sin esto, un libro a medias —cuyos capítulos
+   simplemente se acaban antes del final— contaba como
+   terminado y la cola lo saltaba sin seguir escribiéndolo. */
+function capitulosSegunEscaleta(libro){
+  var texto = faseComoTexto(libro.escaleta);
+  if (!texto) return 0;
+  var max = 0, m, re = /cap[íi]tulo\s+(\d+)/gi;
+  while ((m = re.exec(texto)) !== null){ var n = parseInt(m[1], 10); if (n > max && n <= 300) max = n; }
+  return max;
+}
+function objetivoCapitulosDe(libro){
+  var o = (typeof libro.capsObjetivo === "number" && libro.capsObjetivo > 0) ? libro.capsObjetivo : 0;
+  return Math.max(o, capitulosSegunEscaleta(libro));
+}
+function crearCapitulosQueFaltan(libro){
+  var objetivo = objetivoCapitulosDe(libro);
+  if (objetivo <= libro.capitulos.length) return 0;
+  var antes = libro.capitulos.length;
+  while (libro.capitulos.length < objetivo)
+    libro.capitulos.push({ titulo: "", texto: "", nota: null, olor: null, notaAntes: null, olorAntes: null, palabrasAntes: null, senales: "", senalesAntes: null });
+  registroAnadir("«" + (libro.titulo || "Sin título") + "» está a medias: tiene " + antes + " capítulo(s) y su plan marca " + objetivo + ". He creado los que faltan en blanco y la cola los escribe.");
+  guardarEstado();
+  return objetivo - antes;
+}
 function libroColaHecho(l){
-  return !!l && l.capitulos.length > 0 && l.capitulos.every(function(c){ return palabras(c.texto) > 0 && typeof c.nota === "number" && correctorLimpio(c); });
+  return !!l && l.capitulos.length > 0 && objetivoCapitulosDe(l) <= l.capitulos.length && l.capitulos.every(function(c){ return palabras(c.texto) > 0 && typeof c.nota === "number" && correctorLimpio(c); });
 }
 /* % de la cola: cada libro vale un tercio por escribirse entero,
    otro por quedar medido en la revisión y otro por quedar limpio en
@@ -9211,6 +10354,7 @@ function mediasPiezas(){
   return estado.mediasPiezas;
 }
 function registrarTiempoPieza(tipo, segs){
+  vigiaColaRelances = 0;
   if (!(segs >= 5) || segs > 1500) return;
   var m = mediasPiezas();
   var nClave = tipo === "escribir" ? "nE" : (tipo === "revision" ? "nR" : "nC");
@@ -9362,7 +10506,7 @@ function dibujarCola(){
     var lab = r.closest("label");
     if (lab) lab.classList.toggle("marcada", r.checked);
   });
-  ponerRadio("orden-cola", ORDENES_COLA.indexOf(cola.orden) >= 0 ? cola.orden : "manual");
+  ponerRadio("orden-cola", cola.orden === "falta-menos" ? "adelantado" : (ORDENES_COLA.indexOf(cola.orden) >= 0 ? cola.orden : "manual"));
   pintarEta();
   document.querySelectorAll('input[name="orden-cola"]').forEach(function(r){
     var lab = r.closest("label");
@@ -9430,6 +10574,9 @@ function actualizarMedidoresCola(){
   var e3 = $("cola-libro-de"); if (e3) e3.textContent = p.terminada ? "✓ Cola terminada: " + p.total + " libro(s)" : "Cola de libros · libro " + p.actual + " de " + p.total;
 }
 var colaCorriendo = false;
+var colaGeneracion = 0;
+var ultimaActividadCola = Date.now();
+var vigiaColaRelances = 0;
 /* Subir o bajar un libro en el orden manual: se intercambia con
    su vecino, se guarda y se repinta la lista ya numerada. */
 function moverLibroCola(id, direccion){
@@ -9512,7 +10659,7 @@ $("btn-cola-quitar").addEventListener("click", function(){
    Devuelve true si al terminar el libro tiene las tres fases.
    Lanza el error de chatLM si una creacion falla. */
 async function crearFasesQueFaltan(libro){
-  var ordenFases = ["personajes", "biblia", "escaleta"];
+  var ordenFases = ["personajes", "biblia", "escaleta", "dialogo", "estilo"];
   for (var i = 0; i < ordenFases.length; i++){
     if (window.__pararCola) return false;
     var claveF = ordenFases[i];
@@ -9524,22 +10671,109 @@ async function crearFasesQueFaltan(libro){
     progreso(progresoCola().pct, etiquetaFase);
     var zs = $("cola-estado"); if (zs) zs.textContent = "Fase de creación: " + CANDADO_FASES[claveF].nombre + ". Cuando termine, la cola sigue con los capítulos.";
     marcarTrabajoEnMarcha({ tipo: "cola", libroId: libro.id, capitulo: 0, fase: "Creando " + CANDADO_FASES[claveF].nombre });
-    var textoF = await chatLM([
-      { role: "system", content: SISTEMA_ESCRITORA },
-      { role: "user", content: PASOS[claveF].encargo(libro) }
-    ], PASOS[claveF].maxTokens, { pedir: "\u00ab" + PASOS[claveF].titulo + "\u00bb de \u00ab" + (libro.titulo || "Sin título") + "\u00bb" });
+    var textoF = "";
+    try {
+      textoF = await chatLM([
+        { role: "system", content: SISTEMA_ESCRITORA },
+        { role: "user", content: PASOS[claveF].encargo(libro) }
+      ], PASOS[claveF].maxTokens, { pedir: "\u00ab" + PASOS[claveF].titulo + "\u00bb de \u00ab" + (libro.titulo || "Sin título") + "\u00bb" });
+      if (!String(textoF || "").trim()) throw new Error("LM Studio ha devuelto vacío " + CANDADO_FASES[claveF].nombre + " de \u00ab" + (libro.titulo || "Sin título") + "\u00bb.");
+    } catch (eFase) {
+      if (eFase && eFase.timeoutAgotado) throw eFase;
+      if (claveF === "dialogo" || claveF === "estilo"){
+        registroAnadir("No se ha podido crear " + CANDADO_FASES[claveF].nombre + " de \u00ab" + (libro.titulo || "Sin título") + "\u00bb: sigo con lo demás; se puede generar desde la ficha del libro.");
+        continue;
+      }
+      throw eFase;
+    }
     libro[claveF] = String(textoF || "").trim();
-    if (!libro[claveF]) throw new Error("LM Studio ha devuelto vacío " + CANDADO_FASES[claveF].nombre + " de \u00ab" + (libro.titulo || "Sin título") + "\u00bb.");
     guardarEstado();
     registroAnadir("Creada " + CANDADO_FASES[claveF].nombre + " de \u00ab" + (libro.titulo || "Sin título") + "\u00bb (" + palabras(libro[claveF]).toLocaleString("es-ES") + " palabras) y guardada: sigo con el libro");
   }
   return !faseQueFaltaCandado(libro);
 }
+/* Vigía de la cola (v46): cada 30 s comprueba dos cosas.
+   Una: si hay una versión nueva pendiente y ya no hay trabajo
+   en marcha, la aplica (recarga) ahora que es seguro.
+   Dos: si la cola se cree «en marcha» pero lleva 4 minutos
+   sin una línea en el registro, sin generación en el motor y
+   sin carga de modelo en curso, el bucle está muerto aunque
+   los botones digan lo contrario: lo escribe en el registro,
+   invalida el bucle viejo (generación) y reinicia la cola
+   sola desde el punto guardado. Máximo 2 relances seguidos
+   sin que se termine ninguna pieza; al tercero la deja
+   PARADA de verdad, con el motivo en pantalla, en vez de un
+   «En marcha» en falso. */
+function vigiaCola(){
+  /* Modo despierto continuo (v53): si la cola o un trabajo
+     están en marcha y el cerrojo de pantalla se ha soltado
+     (su gracia de 15 s entre piezas o el cambio de pestaña),
+     se vuelve a pedir. */
+  if ((colaCorriendo || (estado.trabajoEnMarcha && estado.trabajoEnMarcha.tipo)) && document.visibilityState === "visible" && !wakeLockObj) wakeLockIniciar();
+  if (typeof versionPendienteAplicar !== "undefined" && versionPendienteAplicar && !colaCorriendo && !(estado.trabajoEnMarcha && estado.trabajoEnMarcha.tipo)){
+    var vP = versionPendienteAplicar;
+    versionPendienteAplicar = "";
+    registroAnadir("Ahora que no hay trabajo en marcha, me actualizo a " + vP + ".");
+    location.replace(location.href.split("#")[0].split("?")[0] + "?v=" + Date.now());
+    return;
+  }
+  var cola = estado.colaContinuar;
+  if (!cola || !cola.enMarcha || cola.pausada || !colaCorriendo || window.__pararCola) return;
+  if (motorVivo.activo){ ultimaActividadCola = Date.now(); return; }
+  if (typeof modeloEstado !== "undefined" && modeloEstado === "cargando"){ ultimaActividadCola = Date.now(); return; }
+  var quietoMs = Date.now() - ultimaActividadCola;
+  if (quietoMs < 240000) return;
+  vigiaColaRelances++;
+  registroAnadir("⚠ Vigía de la cola: llevaba " + Math.round(quietoMs / 60000) + " min sin actividad ni generación y el medidor seguía en «En marcha»: el bucle se había quedado colgado.");
+  colaGeneracion++;
+  colaCorriendo = false;
+  if (vigiaColaRelances <= 4){
+    registroAnadir("Reinicio la cola sola desde el punto guardado (relance " + vigiaColaRelances + " de 4).");
+    ultimaActividadCola = Date.now();
+    ejecutarCola();
+  } else {
+    cola.enMarcha = false;
+    cola.pausada = true;
+    cola.motivoPausa = "El bucle se colgó cuatro veces seguidas sin actividad: la cola está parada de verdad. Toca «Empezar / Seguir» para intentarlo otra vez.";
+    guardarEstado();
+    dibujarCola();
+    registroAnadir("La cola queda PARADA de verdad, nada de «En marcha» en falso: " + cola.motivoPausa);
+  }
+}
+/* Red global de fallos (v53): cualquier error que escape a
+   los try/catch —una promesa sin gestionar, un fallo en un
+   temporizador— queda ESCRITO en el registro con su mensaje,
+   en vez de matar el trabajo en silencio. La causa de un
+   cuelgue se lee en el propio registro. */
+window.addEventListener("unhandledrejection", function(ev){
+  try {
+    var r = ev && ev.reason;
+    var msg = r && r.message ? r.message : String(r || "sin detalle");
+    if (typeof registroAnadir === "function") registroAnadir("⚠ Fallo atrapado por la red global: " + msg);
+  } catch (e) {}
+});
+window.addEventListener("error", function(ev){
+  try {
+    if (ev && ev.message && typeof registroAnadir === "function") registroAnadir("⚠ Error atrapado por la red global: " + ev.message);
+  } catch (e) {}
+});
+setInterval(vigiaCola, 30000);
+  setInterval(dibujarTareasCola, 5000);
+  /* Copias de seguridad: como mucho tarde, una hora entre
+     copia y copia (v73). Al guardar ya cae una de cuando
+     en cuando; este reloj fuerza la de la hora si la app
+     lleva abierta mucho rato sin guardar nada. */
+  setInterval(function(){
+    try {
+      if (typeof ultimaCopiaCarpetaMs === "number" && Date.now() - ultimaCopiaCarpetaMs >= 55 * 60 * 1000) copiaSeguridadEnCarpeta(false);
+    } catch (eCopia) {}
+  }, 10 * 60 * 1000);
 async function ejecutarCola(){
   if (colaCorriendo) return;
   var cola = estado.colaContinuar;
   if (!cola || !cola.librosIds.length) return;
   colaCorriendo = true;
+  var miGenCola = ++colaGeneracion;
   window.__pararCola = false;
   cola.pausada = false;
   cola.enMarcha = true;
@@ -9551,20 +10785,27 @@ async function ejecutarCola(){
   var falloGlobal = "";
   var falloTimeout = "";
   var capituloParaMostrar = null;
+  var saltadosYaHechos = [];
+  try {
   for (var bi = 0; bi < cola.librosIds.length; bi++){
+    if (miGenCola !== colaGeneracion) return;
     if (window.__pararCola) break;
     var libro = estado.libros.find(function(l){ return l.id === cola.librosIds[bi]; });
-    if (!libro || libroColaHecho(libro)) continue;
+    if (!libro) continue;
+    if (libroColaHecho(libro)){ saltadosYaHechos.push(libro.titulo || "Sin título"); continue; }
     /* Fases dentro de la cola (orden de David 2026-12-21): si a este
        libro le falta personajes, biblia o escaleta Y todavía tiene
        capítulos por escribir, la cola CREA lo que falte con LM Studio,
        lo guarda y sigue con sus capítulos. Solo si la creación falla
        se salta el libro y la cola sigue con el siguiente; y si el
        fallo es de tiempo agotado, la cola entera se pausa como con
-       cualquier capítulo. (Un libro completo al que solo le queda la
-       revisión no necesita fases: revisar no escribe capítulos.) */
+       cualquier capítulo. (Desde la v72, un libro completo al
+       que solo le queda la revisión SÍ reconstruye su
+       biblia, personajes y escaleta desde sus capítulos si
+       le faltan: revisar sin contexto es no saber por dónde
+       cogerlo. Ver el paso 1.5.) */
     var tieneSinTexto = libro.capitulos.some(function(c){ return palabras(c.texto) === 0; });
-    if (tieneSinTexto && faseQueFaltaCandado(libro)){
+    if (tieneSinTexto && (faseQueFaltaCandado(libro) || !String(libro.dialogo || "").trim() || !String(libro.estilo || "").trim())){
       try {
         var fasesOk = await crearFasesQueFaltan(libro);
         if (!fasesOk && !window.__pararCola) throw new Error(fraseFaltaCandado(libro));
@@ -9583,6 +10824,9 @@ async function ejecutarCola(){
     }
     var falloLibro = "";
     var candadoReintentos = 0;
+    /* 0 · Si el libro está a medias (su plan marca más
+       capítulos de los que trae), se crean primero en blanco */
+    crearCapitulosQueFaltan(libro);
     /* 1 · Escribir los capítulos sin texto, en orden */
     var pendientes = [];
     libro.capitulos.forEach(function(c, i){ if (palabras(c.texto) === 0 || c.parcial) pendientes.push(i); });
@@ -9635,6 +10879,28 @@ async function ejecutarCola(){
     }
     if (falloLibro === "__saltado__"){ window.__parar = false; window.__pararCola = false; dibujarCola(); continue; }
     if (falloLibro){ falloGlobal = "«" + (libro.titulo || "Sin título") + "»: " + falloLibro; break; }
+    /* 1.5 · Contexto para la revisión (v72): si el libro
+       ya tiene capítulos con texto pero le falta biblia,
+       personajes o escaleta —el caso de los libros subidos
+       ya terminados—, ese contexto se reconstruye DESDE
+       sus propios capítulos antes de medir: revisar sin
+       contexto es no saber por dónde coger el libro. Una
+       vez por libro y sesión; si falla, se anota y la
+       revisión sigue como antes. Y un libro sin
+       capítulos, ni texto, ni idea se dice una vez y se
+       deja: no hay nada que hacer con él. */
+    if (!window.__pararCola){
+      var conTextoLibro = libro.capitulos.some(function(c){ return palabras(c.texto) > 0; });
+      if (conTextoLibro && contextoQueFalta(libro).length && !contextoIntentadoSesion[libro.id]){
+        contextoIntentadoSesion[libro.id] = true;
+        try { await reconstruirContextoDesdeCapitulos(libro); }
+        catch (eCtx) { registroAnadir("«" + (libro.titulo || "Sin título") + "»: no he podido reconstruir su contexto (" + (eCtx && eCtx.message ? eCtx.message : "error") + "); la revisión sigue sin él."); }
+      }
+      if (!conTextoLibro && !libro.capitulos.length && !(libro.idea || "").trim() && !contextoIntentadoSesion[libro.id]){
+        contextoIntentadoSesion[libro.id] = true;
+        registroAnadir("«" + (libro.titulo || "Sin título") + "» no tiene capítulos, ni texto, ni idea: no hay nada que la cola pueda hacer con él. Míralo con «🧹 Buscar libros huecos».");
+      }
+    }
     /* 2 · Revisión de los capítulos aún sin medir */
     if (!window.__pararCola){
       var sinMedir = [];
@@ -9704,6 +10970,12 @@ async function ejecutarCola(){
     if (falloGlobal) break;
     dibujarCola();
   }
+  if (saltadosYaHechos.length) registroAnadir("Ya cerrados del todo, saltados en esta pasada: " + saltadosYaHechos.join(", ") + ".");
+  } catch (eCola) {
+    registroAnadir("La cola se ha parado por un fallo inesperado: " + (eCola && eCola.message ? eCola.message : eCola) + ". Todo lo hecho queda guardado; toca «Empezar / Seguir» para continuar por el mismo sitio.");
+    falloGlobal = "Fallo inesperado: " + (eCola && eCola.message ? eCola.message : String(eCola));
+  }
+  if (miGenCola !== colaGeneracion) return;
   progresoFin();
   colaCorriendo = false;
   if (estado.colaContinuar){
@@ -9807,9 +11079,15 @@ $("btn-hibernar-inicio").addEventListener("click", function(){ hibernar("inicio"
 var VERSION_APP = "";
 try { var mv = document.querySelector('meta[name="maquina-version"]'); if (mv) VERSION_APP = mv.getAttribute("content") || ""; } catch (e) {}
 var versionNuevaDetectada = "";
+var versionPendienteAplicar = "";
 async function actualizarSolo(vNueva){
   /* Versión nueva detectada: guarda, confirma que se guardó y recarga
      sola. Si el guardado no se confirma, no recarga y deja el aviso. */
+  if (colaCorriendo || (estado.trabajoEnMarcha && estado.trabajoEnMarcha.tipo)){
+    versionPendienteAplicar = vNueva;
+    registroAnadir("Versión nueva " + vNueva + " detectada: NO me actualizo en mitad del trabajo; se aplicará sola cuando la cola pare.");
+    return;
+  }
   registroAnadir("Versión nueva " + vNueva + " detectada: guardo y me actualizo sola.");
   guardarAlTerminar("antes de actualizar a " + vNueva);
   var esperas = 0;
@@ -9995,6 +11273,7 @@ document.addEventListener("visibilitychange", function(){ if (document.hidden) g
    pasadas con nota. Si falta el modelo (sin comprobar), no se
    arranca a ciegas: la marca queda puesta y se avisa. */
 var reanudacionIntentada = false;
+var reanudacionPendienteMotor = false;
 function puntoColaActual(){
   var cola = estado.colaContinuar;
   if (!cola || !cola.librosIds.length) return null;
@@ -10008,6 +11287,35 @@ function puntoColaActual(){
   }
   return null;
 }
+/* Arranque automático TOTAL al abrir (v50, pedido de
+   David: «nada más abrir la app se conecte al LM Studio,
+   mire y revise todos los libros y lo pendiente se ponga a
+   hacerlo, sin tener que tocar yo ningún botón»). En cuanto
+   el motor está listo: si había trabajo a medias (hibernado
+   o encolado), se reanuda como siempre; si no, se revisan
+   los libros y la cola arranca sola si queda algo pendiente
+   —capítulos por escribir, fases por crear, capítulos por
+   medir o por corregir—. Con la copia de emergencia en
+   pantalla NO se arranca: esa biblioteca puede no ser la de
+   verdad. */
+function arranqueAutomaticoTrasMotor(){
+  if (window.__arranqueDesdeCache){
+    registroAnadir("Arranque automático en espera: estoy con la copia de emergencia del navegador, que puede no ser tu biblioteca de verdad. Cuando reconectes tu archivo de trabajo, reviso tus libros y me pongo con lo pendiente sin que toques nada.");
+    return;
+  }
+  if (estado.trabajoEnMarcha || (estado.cola && estado.cola.encolada)){ if (!reanudacionIntentada) comprobarReanudacionAutomatica(); return; }
+  if (colaCorriendo || motorGenerando()) return;
+  var ordenados = [];
+  try { ordenados = colaOrdenada(); } catch (e) { ordenados = []; }
+  var pendientes = ordenados.filter(function(l){ return !libroColaHecho(l); }).length;
+  var total = (estado.libros || []).length;
+  if (pendientes){
+    registroAnadir("Arranque automático al abrir: he revisado tus " + total + " libro(s): " + pendientes + " con trabajo pendiente. Me pongo con ello sin que toques ningún botón.");
+    lanzarCola();
+  } else if (total){
+    registroAnadir("Arranque automático al abrir: he revisado tus " + total + " libro(s) y no queda nada pendiente. Todo cerrado.");
+  }
+}
 function comprobarReanudacionAutomatica(){
   if (reanudacionIntentada) return;
   reanudacionIntentada = true;
@@ -10016,7 +11324,9 @@ function comprobarReanudacionAutomatica(){
   var trabajo = estado.trabajoEnMarcha;
   if (!hayColaEnMarcha && !trabajo) return;
   if (!ordenDeModelos().length){
-    registroAnadir("La página se recargó con trabajo en marcha, pero no hay modelo de LM Studio comprobado: no retomo hasta que lo compruebes en «Motor LM Studio».");
+    registroAnadir("La página se recargó con trabajo en marcha y aún no hay modelo conectado: la conexión es automática y retomo en cuanto el motor responda, sin que toques nada.");
+    reanudacionPendienteMotor = true;
+    conexionAutomaticaMotor("reanudar");
     if (hayColaEnMarcha) ir("cola");
     return;
   }
@@ -10162,6 +11472,23 @@ $("btn-exp-sacar-ficha").addEventListener("click", async function(){
    sigue vivo; si no, de la copia de emergencia, migrando el guardado
    antiguo) y después se dibuja todo, retomando donde iba. */
 (function(){
+  /* Pre-calentamiento en paralelo (v55): mientras la
+     biblioteca termina de cargar, Bionic ya va cargando el
+     modelo con la dirección y el modelo guardados de la vez
+     anterior. Es la misma petición de calentamiento de
+     siempre (1 token), sin tocar el estado de la app. */
+  (function(){
+    try {
+      var cfgMotor = JSON.parse(localStorage.getItem("maquina-iris-the80s-motor") || "null");
+      if (!cfgMotor || !cfgMotor.direccion || !cfgMotor.modelo) return;
+      fetch(cfgMotor.direccion + "/v1/models", { method: "GET" }).then(function(){
+        return fetch(cfgMotor.direccion + "/v1/chat/completions", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ model: cfgMotor.modelo, messages: [{ role: "user", content: "ok" }], max_tokens: 1, stream: false })
+        });
+      }).catch(function(){});
+    } catch (e) {}
+  })();
   cargarEstadoInicial(function(){
     $("campo-direccion").value = estado.motor.direccion || "http://localhost:1234";
     dibujarModelos();
@@ -10183,14 +11510,35 @@ $("btn-exp-sacar-ficha").addEventListener("click", async function(){
       window.__migracionOrigen = "";
       guardarEstado();
     }
+    modeloEstado = "cargando";
+    pintarEstadoModelo();
+    registroAnadir("Abriendo la Máquina: conectando con tu motor…");
+    var librosReparados = 0;
+    (estado.libros || []).forEach(function(l){ if (repararFasesLibro(l)) librosReparados++; });
+    if (librosReparados){
+      registroAnadir("He reparado " + librosReparados + " libro(s) importados: su biblia o sus personajes venían como datos sueltos, no como texto, y eso era lo que colgaba la cola. Ya están como texto, con todo su contenido.");
+      guardarEstado();
+    }
+    /* Cabecera limpia (v69): junto al nombre, en su misma
+       tipografía y tamaño, el número de la versión y el
+       día en que se subió, leídos de la versión interna. */
+    (function(){
+      var mv = document.querySelector('meta[name="maquina-version"]');
+      var elV = $("version-cabecera");
+      if (mv && elV){
+        var mmV = (mv.getAttribute("content") || "").match(/v(\d+)-(\d{4})-(\d{2})-(\d{2})/);
+        if (mmV) elV.textContent = "· v" + mmV[1] + " · " + mmV[4] + "-" + mmV[3] + "-" + mmV[2];
+      }
+    })();
     cargarCarpetaInicial();
     ir("inicio");
+    if (window.__arranqueDesdeCache) registroAnadir("⚠ He arrancado con la copia de emergencia del navegador: Chrome no me ha dejado leer tu archivo de trabajo sin un clic, y esa copia puede estar atrasada. Si ves menos libros de los que tienes, tu biblioteca entera está en el archivo: usa «Conectar archivo existente» o «Reconectar archivo» y se cargará.");
     pintarEstadoModelo();
     /* Calentamiento al abrir: una sola petición diminuta para que
        Bionic cargue el modelo MIENTRAS David mira el inicio, y esté
        listo cuando toque «Empezar». Sin await: no bloquea la
        página; si Bionic está apagado, una línea y nada más. */
-    setTimeout(function(){ calentarModelo("inicio"); }, 350);
+    setTimeout(function(){ conexionAutomaticaMotor("inicio"); }, 350);
     /* Si algo quedó «en marcha» al recargar o reabrir, se retoma
        solo desde el punto guardado (con un respiro para que la
        pantalla se pinte primero). */

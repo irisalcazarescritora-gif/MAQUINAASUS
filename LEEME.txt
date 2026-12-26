@@ -1,40 +1,65 @@
-MÁQUINA DE ESCRIBIR IRIS · VERSIÓN v43 (v43-2026-12-26-the80s)
-Señal de la nueva: «Versión v43-2026-12-26-the80s». Claves
-intactas; la cola se retoma igual. Sube a la raíz del repo el
-index, el manifest.json, el sw.js y los iconos, como siempre.
-Trae dos pedidos en una:
+MÁQUINA DE ESCRIBIR IRIS · VERSIÓN v73 (v73-2026-12-26-the80s)
+Señal de la nueva: la cabecera dice «Máquina de escribir
+de los 80 · v73 · 26-12-2026». Claves intactas; la cola
+se retoma igual. Sube a la raíz del repo el index, el
+manifest.json, el sw.js y los iconos, como siempre. ESTA
+v73 LO TRAE TODO (v54–v72 dentro): sube solo esta.
 
-1) TEXTOS INNECESARIOS, FUERA (v42)
-Fuera 32 párrafos de explicación decorativos o repetidos
-(6.700 caracteres menos): la coletilla bajo el título, la
-explicación del piloto y la del «¿Cómo va?», los «todo nace
-aquí», los explicadores que repetían la etiqueta de cada
-botón en crear y en las sagas, el anuncio de los 47 prompts,
-el +25 % explicado tres veces, la noche duplicada en el
-inicio y las descripciones de los packs.
-SE QUEDAN los avisos y las consecuencias (borrados, el aviso
-de KDP, el límite de los PDF), las instrucciones de montaje
-(carpeta, motor, modelos) y los estados vacíos. Los botones,
-las etiquetas y el Manual no se tocan.
+EL PAQUETE DE LA TARDE, SIETE COSAS:
 
-2) CREAR LIBRO PASO A PASO (v43)
-Botón nuevo en el inicio: «🧭 Crear libro paso a paso (sin
-dejarse ningún campo)». Recorre TODOS los campos de la
-plantilla, uno por pantalla, con botones grandes y barra de
-progreso («Paso X de N»):
-qué es el texto, de qué libro es la continuación (si lo es),
-el texto, el título (tuyo o al azar), el formato, géneros,
-subgéneros, temáticas, tono sexual, capítulos, palabras por
-capítulo, protagonistas, los tres síes/no (todos de golpe,
-estricto, revisión final) y la traducción.
-SIN RESPONDER NO SE AVANZA: el botón Siguiente queda apagado
-hasta que el paso tiene su respuesta; donde la plantilla
-permite azar, el azar se pulsa como respuesta, no se deja en
-blanco. Al final enseña el resumen de todo y, al crear,
-vuelca las respuestas en la plantilla de siempre y pulsa su
-botón: el libro nace por el camino normal, en su fase 1.
+1 · ORDEN «SOLO REVISIÓN». En «Orden de trabajo» hay una
+opción nueva: «🔍 Solo le queda la revisión primero» —
+los libros ya escritos enteros, solo por revisar y
+arreglar, van delante de la cola. Y la de «al que le
+falta menos» desaparece: tenías razón, era prácticamente
+igual que «el más adelantado»; queda fundida en él y las
+colas guardadas con ese orden se leen como «adelantado».
 
-Trae todo lo anterior: v41 (guardián anti-pausa), v40
-(libros huecos), v39 («De qué va»), v38 (manifest), v37
-(Corrector en dos tiempos), v36, v35, v34, v33, v32, v31,
-v30 y v29.
+2 · LISTADO DE TAREAS. En la pantalla de la cola, un
+panel nuevo: «📋 Tareas de la cola». Arriba, el motor en
+vivo (modelo, estado y si está generando). Debajo, por
+libro y en orden: qué le queda —reconstruir contexto,
+crear fases, escribir capítulos (con sus números),
+revisar capítulos, corrector— y la tarea que se está
+haciendo ahora, señalada con «▶ AHORA» y el marco dorado.
+Se refresca solo cada pocos segundos.
+
+3 · EL PROMPT DE CARÁTULA, EXACTO. Antes de preparar el
+prompt, el motor analiza el libro —género, subgénero,
+temática y tono, y su biblia, su escaleta, sus
+personajes, su sinopsis y su arranque— y fija los datos
+exactos de la imagen: protagonista, su SEXO, edad y
+aspecto, segunda figura y su sexo, la temática que se
+tiene que notar, la escena, el ambiente, el objeto clave
+y lo PROHIBIDO. El prompt los lleva como órdenes («si el
+protagonista es un hombre, sale UN HOMBRE»). Es lo que
+falló en tus libros LGTB. El análisis se guarda con el
+libro; en la ficha hay un botón «🔍 Analizar el libro»
+para rehacerlo cuando quieras. Vale en la ficha, en las
+tarjetas de terminados y en las fichas exportadas.
+
+4 · LA CARÁTULA DE LOS DE LA CASA SE CARGA SOLA. Las
+tarjetas de los tres libros de Loli intentan cargar su
+carátula solas desde el EPUB de «libros-extraidos» y la
+guardan en una caché del navegador, para no repetir el
+viaje. Si esa carpeta no está junto al index en el repo,
+no puede: en ese caso la tarjeta lleva el botón «⬆ Subir
+la carátula» y lo subido queda guardado en la caché.
+
+5 · PAPEL VIEJO DONDE SE GENERA EL TEXTO. La vista en
+vivo del texto que va llegando pasa a hoja sepia, como
+la cabecera y como la hoja del capítulo: fondo crema,
+tinta oscura, letra de libro.
+
+6 · COPIAS DE SEGURIDAD, CADA HORA COMO MUCHO TARDE. Al
+guardar ya caía una copia de cuando en cuando (la de las
+16:59 la viste en tu registro); ahora un reloj fuerza la
+de la hora si pasa casi una hora sin que caiga ninguna.
+
+7 · DOS ARREGLOS DE TU CAPTURA DE LAS 17:01. Fuera el
+botón «¿Cómo va?» duplicado de abajo a la derecha, el de
+la barra inferior (quedan el del inicio y el del
+registro). Y arreglado el error que la red global cazó a
+las 16:59:08 —«trabajoEnMarcha is not defined»— en el
+arranque automático; era un nombre mal puesto y ya está
+corregido.
